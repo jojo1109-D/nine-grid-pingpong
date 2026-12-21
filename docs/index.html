@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241e">
+  <meta name="description" content="九格球台，一场能停下来想清每一板的回合制乒乓球单打。预判发球、选择落点、重打关键球。支持离线体验。">
+  <title>九格球台 · 回合制乒乓球单打</title>
+  <style>:root {
+  --night:#10241e; --white:#f7f8ee; --lime:#caff72; --mist:#b4c8be;
+  --paper:#f2f3e9; --ink:#102d25; --green:#176952; --coral:#ff915e;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--white); background:var(--night); font-synthesis:weight;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,figure,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse at 70% 210px,#1b3d32,transparent 50%)}
+a,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #e47d41;outline-offset:4px}
+a:hover{color:var(--lime)}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:50;top:-100px;left:10px;padding:12px;background:var(--night)}
+.skip:focus{top:12px}
+.wrap{width:min(1192px,89%);margin:0 auto}
+.top,.brand,nav,.eyebrow,.buttons,.buttons a,.answers,.switches,footer,.result,.routes h2{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:83px;border-bottom:1px solid #50706380}
+.brand{gap:12px;font-size:25px;line-height:1;font-weight:850;letter-spacing:.035em}
+nav{gap:clamp(24px,3.6vw,55px);font-size:15px;color:#dde9df;font-weight:560}
+nav a,footer a{padding:14px 0}
+.hero{display:grid;align-items:center;grid-template-columns:45% 55%;position:relative;padding:46px 0 51px}
+.intro{position:relative;z-index:1;padding:10px 0}
+.eyebrow{gap:12px;font-size:15px;font-weight:640;color:#c7dbcf;letter-spacing:.06em}
+.eyebrow span{font:650 14px/1.36 Consolas,ui-monospace,monospace;letter-spacing:.04em;border:1px solid #577457;border-radius:6px;padding:3px 8px;color:var(--lime)}
+h1{font-size:clamp(52px,5.8vw,79px);line-height:1.17;margin:22px 0 20px;letter-spacing:-.035em;font-weight:900;white-space:nowrap}
+h1 span{color:var(--lime)}
+.summary{font-size:clamp(15px,1.34vw,18px);line-height:1.85;color:#d2e0d7;max-width:min(24em,98%);text-wrap:pretty}
+.buttons{gap:14px;margin:31px 0 13px}
+.buttons a{min-height:54px;justify-content:center;gap:11px;font-weight:700;border-radius:10px;white-space:nowrap}
+.primary{background:var(--lime);color:#14301f;padding:0 28px;font-size:18px}
+.primary svg{transition:transform .2s}
+.primary:hover{color:var(--night);background:#dbff99}
+.primary:hover svg{transform:translateX(3px)}
+.download{border:1px solid #6e877a;padding:0 22px;font-size:16px}
+.download:hover{border-color:var(--lime)}
+.file-tip{font-size:13px;color:var(--mist);line-height:1.65}
+.art{width:109%;margin-left:-5%;user-select:none;pointer-events:none}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.warmup{background:var(--paper);color:var(--ink)}
+.exercise{display:grid;grid-template-columns:44% 48%;justify-content:space-between;gap:28px 4%;padding:55px 0 60px}
+.warmup .eyebrow{color:var(--green);font-size:14px}
+.warmup .eyebrow span{color:var(--white);border:0;background:var(--green);font-size:15px}
+.question h2{margin:17px 0 11px;font-size:clamp(24px,2.5vw,34px);line-height:1.32;letter-spacing:-.023em}
+.question p,.routes p{font-size:16px;line-height:1.85;text-wrap:pretty}
+.question p{color:#40564d;max-width:30em}
+.answers{gap:11px;margin-top:24px}
+.answers button,.switches button{border:1px solid #879f8e;background:#fffdf630;border-radius:8px;color:var(--ink);padding:0 18px;font-weight:650;min-height:45px;white-space:nowrap}
+.answers button:hover,.switches button:hover{background:#e1edda}
+.answers button:active,.switches button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+#after{margin-top:19px;padding-top:15px;border-top:1px solid #c9d4c6}
+#after h3{color:#0d674f;margin-bottom:4px;font-size:20px}
+#after h3:focus{outline:0}
+.again{background:transparent;border:0;padding:10px 1px;min-height:44px;font-weight:700;color:var(--green)}
+.again:hover{text-decoration:underline}
+.history{min-width:0}
+.legend,.line{display:grid;grid-template-columns:10% 1fr 14%;align-items:center;text-align:center}
+.legend{font-size:13px;color:#506859;line-height:25px;margin-bottom:4px}
+.row{padding:14px 0;border-bottom:1px solid #cad4c8}
+.line strong{font:900 24px/1 ui-monospace,Consolas,monospace}
+.balls{display:flex;justify-content:space-around;position:relative;border-left:1px solid #cad4c8;border-right:1px dashed #9aae9e;padding:0 3%;gap:4px}
+.balls i,.line em{font-style:normal;display:grid;place-items:center;aspect-ratio:1;width:clamp(31px,3vw,41px);border-radius:50%;font-size:16px;font-weight:700}
+.balls i{color:#164836;background:#d5e5d9}
+.balls i.r{color:#f5faf3;background:#276952}
+.line em{justify-self:center;background:#ff976b;color:#421b0a;box-shadow:0 0 0 3px var(--paper),0 0 0 4px #dc754b88}
+.result{font-size:14px;justify-content:space-between;color:#32594a;margin:11px 4% 0 12%;gap:8px;flex-wrap:wrap}
+.result b{font-size:15px;color:#115640}
+.result b[data-attack="yes"]{color:#a13c16}
+.tip{margin-top:16px;line-height:1.65;font-size:14px;color:#435f51}
+.tip.small{font-size:12px;color:#53675c;margin-top:6px}
+#adjust{margin-top:17px}
+.switches{gap:9px;font-size:14px;margin-top:8px}
+.switches span{min-width:45px;color:#466054}
+.switches button{min-height:39px;padding:0 14px}
+.routes{display:grid;grid-template-columns:1fr 1fr;padding:53px 0 49px}
+.routes a{padding-right:12%;display:block}
+.routes a+a{border-left:1px solid #385748;padding:0 1% 0 12%}
+.kicker{color:#aeccbd;font-size:14px;letter-spacing:.06em}
+.routes h2{font-weight:720;font-size:28px;justify-content:space-between;margin:9px 0 11px}
+.routes h2 span{color:var(--lime);font-weight:400}
+.routes p{color:#bfd1c6}
+footer{min-height:74px;border-top:1px solid #345045;color:var(--mist);font-size:13px;justify-content:space-between}
+@media(max-width:1020px){
+  .wrap{width:91%}.hero{padding:39px 0 43px}.art{width:105%;margin-left:-3%}
+  .buttons a{padding:0 17px;gap:8px}.buttons{gap:10px}.exercise{grid-template-columns:46% 50%;padding:42px 0}
+  .answers button,.switches button{padding:0 12px}.answers{gap:8px}.question p,.routes p{font-size:15px}
+}
+@media(max-width:810px){
+  .wrap{width:89%}.top{min-height:70px}.brand{font-size:22px;gap:9px}.brand svg{width:28px}
+  nav{gap:22px;font-size:14px}
+  .hero{grid-template-columns:1fr;padding:39px 0 22px}
+  .intro{padding:0}.eyebrow{font-size:14px}
+  h1{font-size:clamp(46px,9.8vw,64px);line-height:1.19;margin:17px 0}
+  .summary{font-size:16px;line-height:1.68;max-width:32em}
+  .art{width:min(96%,490px);margin:-4px auto 0}
+  .buttons{margin:23px 0 10px}.buttons a{padding:0 22px;min-height:50px}
+  .exercise{grid-template-columns:1fr;gap:20px;padding:38px 0}
+  .question{display:contents}.question .eyebrow{grid-row:1}.question h2{grid-row:2;margin:-8px 0;font-size:clamp(22px,5.6vw,31px)}
+  .question>p{grid-row:3}.history{grid-row:4}.answers,#after{grid-row:5;margin-top:0}
+  .answers button{flex:1;padding:0 10px}.balls i,.line em{width:clamp(30px,8vw,41px)}
+  .routes{padding:12px 0;grid-template-columns:1fr}.routes a,.routes a+a{padding:25px 0}
+  .routes a+a{border:0;border-top:1px solid #385748}.routes h2{font-size:24px}
+  footer{font-size:12px}
+}
+@media(max-width:520px){
+  .top{min-height:64px}.brand{font-size:20px}.brand svg{width:25px}nav{gap:17px;font-size:13px}
+  .quiz-link{display:none}.hero{padding-top:29px}
+  .intro .eyebrow{font-size:13px}.eyebrow span{font-size:13px}
+  h1{font-size:clamp(41px,11.3vw,57px);letter-spacing:-.045em}
+  .summary{font-size:15px}.buttons a{flex:1;padding:0 10px;font-size:16px}
+  .download{font-size:15px!important}
+  .art{width:102%;margin:7px auto 0 -1%}.file-tip{font-size:12px}
+  .balls{padding:0 2%;gap:3px}.balls i,.line em{width:clamp(26px,7.85vw,40px);font-size:14px}
+  .line strong{font-size:20px}.legend{font-size:12px}.row{padding:12px 0}
+  .answers button,.switches button{font-size:14px;padding:0 8px;min-height:44px}
+  .switches{gap:6px}.switches span{min-width:35px}
+  footer{flex-wrap:wrap;gap:3px;padding:14px 0}
+}
+@media(max-width:365px){
+  nav{gap:11px;font-size:12px}.brand{font-size:18px;gap:6px}.brand svg{width:23px}
+  .buttons a{font-size:14px!important;padding:0 7px}.hero{padding-top:22px}
+  .answers button,.switches button{padding:0 6px;font-size:13px}.switches{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#start">跳到比赛</a>
+  <header class="wrap top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M2 2H21V11H32V32H2Z" fill="#caff72"/>
+        <path d="M11.5 1V33M22 1V33M1 11.5H33M1 22H33" stroke="#10241e" stroke-width="2"/>
+        <circle cx="27.7" cy="6.2" r="4.3" fill="#ff8659"/>
+      </svg>
+      <span>九格球台</span>
+    </div>
+    <nav aria-label="选择模式">
+      <a class="quiz-link" href="#seventh">猜第七球</a>
+      <a href="./practice.html">算球练习</a>
+      <a href="./lab.html">战术实验室</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="start" aria-labelledby="lead">
+      <div class="intro">
+        <div class="eyebrow"><span>v003</span> 回合制乒乓球单打</div>
+        <h1 id="lead">这一板，<br>你打<span>哪一格</span>？</h1>
+        <p class="summary">看对手站位，选旋转，定落点。每一板都能停下来想。先得 11 分且领先 2 分，就赢下这一局。</p>
+        <div class="buttons">
+          <a class="primary" href="./play.html">开始单打
+            <svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H17M11 4L17 10L11 16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <a class="download" href="./nine-grid-v003.zip" download="nine-grid-v003.zip">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>
+            下载离线包
+          </a>
+        </div>
+        <p class="file-tip">解压后打开 index.html，断网也能玩。</p>
+      </div>
+      <figure class="art" aria-label="九格落点示意图。你站在近端，3 区在对方球台右侧底线。"><svg viewBox="0 0 730 516" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="field" x1=".15" y1=".8" x2=".8" y2=".12">
+      <stop stop-color="#196951"/><stop offset=".55" stop-color="#237d64"/><stop offset="1" stop-color="#35a481"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#254940"/><stop offset="1" stop-color="#092b26"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx=".3" cy=".21" r=".84">
+      <stop stop-color="white"/><stop offset=".58" stop-color="#fffef0"/>
+      <stop offset=".85" stop-color="#dedfcb"/><stop offset="1" stop-color="#a7b5a7"/>
+    </radialGradient>
+    <linearGradient id="rubber" x1=".2" y1="0" x2=".67" y2="1">
+      <stop stop-color="#ffad72"/><stop offset=".33" stop-color="#ff8453"/><stop offset="1" stop-color="#d74d2c"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1=".05" y1=".9" x2=".85" y2=".18">
+      <stop stop-color="#e9a560"/><stop offset=".42" stop-color="#ffdfa6"/><stop offset="1" stop-color="#bf7248"/>
+    </linearGradient>
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="skewY(16)">
+      <path d="M.7 0V7M0 .7H7" stroke="#b4d2b7" stroke-opacity=".68" stroke-width=".9"/>
+    </pattern>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle r=".9" cx="2" cy="2" fill="#7a280e" opacity=".25"/>
+    </pattern>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle r="1.25" cx="4" cy="4" fill="#a8daa1" opacity=".20"/>
+    </pattern>
+    <filter id="cast" x="-50%" y="-60%" width="200%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="soft" x="-70%" y="-90%" width="240%" height="280%"><feGaussianBlur stdDeviation="4.5"/></filter>
+  </defs>
+  <!-- Court depth, legs and fascia -->
+  <path d="M26 32H192V169H26ZM577 319H711V451H577Z" fill="url(#dots)"/>
+  <path d="M48 367L419 506 684 171 326 134Z" fill="#05120d" opacity=".58" filter="url(#cast)"/>
+  <g stroke="#081e18" stroke-linejoin="round" stroke-width="3" fill="url(#edge)">
+    <path d="M75 319L104 329V389L91 398L73 391Z"/>
+    <path d="M384 424L413 436V499L399 506L382 500Z"/>
+    <path d="M596 195L619 185V271L606 284L596 280Z"/>
+    <path d="M33 303L420 448V472L33 324Z"/>
+    <path d="M420 448L660 126V147L420 472Z" fill="#14745c"/>
+  </g>
+  <path d="M77 332V388M386 451V499M600 244V273" stroke="#407661" stroke-width="4"/>
+  <path d="M52 319L396 449" stroke="#597e69" stroke-width="2" opacity=".6"/>
+  <path d="M325 54L660 126L420 448L33 303Z" fill="url(#field)" stroke="#dbf8db" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M190 168L551 272L420 448L33 303Z" fill="#07564f" opacity=".35"/>
+  <path d="M371 220L226 376" stroke="#e3f9d8" stroke-width="3.5"/>
+  <path d="M548.33 102L660 126L628 169L513.33 142.33Z" fill="#d0ff7f"/>
+  <g stroke="#f1fff0" stroke-width="2" stroke-dasharray="6 5" opacity=".85">
+    <path d="M284 89L628 169M239 127L593 215M436.67 78L310.33 202.67M548.33 102L430.67 237.33"/>
+    <path d="M190 168L551 272"/>
+  </g>
+  <g fill="#dcffde" font-size="23" font-family="Consolas,monospace" text-anchor="middle" font-weight="700">
+    <text transform="translate(359,90) matrix(1 .22 -.65 .75 0 0)">1</text>
+    <text transform="translate(471,115) matrix(1 .22 -.65 .75 0 0)">2</text>
+    <text fill="#133922" font-size="27" transform="translate(586,142) matrix(1 .22 -.62 .75 0 0)">3</text>
+    <text transform="translate(317,127) matrix(1 .24 -.64 .79 0 0)">4</text>
+    <text transform="translate(435,155) matrix(1 .24 -.64 .79 0 0)">5</text>
+    <text transform="translate(551,183) matrix(1 .24 -.64 .79 0 0)">6</text>
+    <text transform="translate(272,164) matrix(1 .26 -.66 .82 0 0)">7</text>
+    <text transform="translate(391,194) matrix(1 .26 -.66 .82 0 0)">8</text>
+    <text transform="translate(510,222) matrix(1 .26 -.66 .82 0 0)">9</text>
+  </g>
+  <!-- Net -->
+  <path d="M189 168L553 272L566 291L170 174Z" fill="#11291e" opacity=".28"/>
+  <path d="M174 141L568 252V278L174 164Z" fill="#0d3029" fill-opacity=".86"/>
+  <path d="M174 141L568 252V278L174 164Z" fill="url(#mesh)"/>
+  <path d="M174 141L568 252" stroke="#f6ffe3" stroke-width="5"/>
+  <path d="M174 164L568 278" stroke="#c3e6cc" stroke-width="1.8"/>
+  <path d="M174 139V173M568 251V288" stroke="#081d17" stroke-width="11" stroke-linecap="round"/>
+  <path d="M171 139V168M565 251V283" stroke="#769581" stroke-width="3"/>
+  <path d="M164 167L183 172V182L164 176ZM555 277L578 283V295L555 288Z" fill="#152b22" stroke="#567a68" stroke-width="1.5"/>
+  <!-- Rising trajectory and landing mark -->
+  <ellipse cx="185" cy="300" rx="39" ry="14" transform="rotate(16 185 300)" stroke="#cffc80" stroke-width="2" opacity=".48"/>
+  <ellipse cx="185" cy="300" rx="19" ry="6.7" transform="rotate(16 185 300)" fill="#cffc80" opacity=".82"/>
+  <path d="M185 300Q239 -75 616 134" stroke="#f9ffe6" stroke-width="3.7" stroke-dasharray="9 10" stroke-linecap="round"/>
+  <path d="M244 145L269 115M256 150L272 127M241 132L259 113" stroke="#f3ffcf" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="618" cy="135" rx="15" ry="6" transform="rotate(10 618 135)" stroke="#34652e" stroke-width="2"/>
+  <ellipse cx="619" cy="135" rx="7" ry="2.8" fill="#2c632f"/>
+  <ellipse cx="295" cy="239" rx="36" ry="13" fill="#031c14" opacity=".38" filter="url(#soft)"/>
+  <circle cx="297" cy="97" r="28" fill="url(#sphere)"/>
+  <!-- Rubber, plywood edge, asymmetric wooden handle -->
+  <g transform="translate(475 334) rotate(34)">
+    <ellipse rx="130" ry="76" transform="translate(63 24)" fill="#031610" filter="url(#cast)" opacity=".58"/>
+    <path d="M57 -16L194 -21L195 25L57 25Z" fill="#5b3122" stroke="#251815" stroke-width="2"/>
+    <ellipse rx="92" ry="70" cy="10" fill="#17251e" stroke="#091710" stroke-width="3"/>
+    <ellipse rx="92" ry="70" cy="6.5" fill="#deb375" stroke="#a96741" stroke-width="1.5"/>
+    <ellipse rx="92" ry="70" cy="2.5" fill="#732419"/>
+    <ellipse rx="92" ry="70" cy="-2" fill="url(#rubber)" stroke="#ffaf7f" stroke-width="2"/>
+    <ellipse rx="90" ry="68" cy="-2" fill="url(#grain)"/>
+    <path d="M67 -30C83 -19 111 -19 149 -23L192 -26Q201 2 192 21L153 16Q89 10 67 23Z" fill="url(#shaft)" stroke="#61361e" stroke-width="1.5"/>
+    <path d="M82 -18C119 -11 161 -21 190 -21L190 16Q119 5 82 14Z" fill="#203c35"/>
+    <path d="M81 -10Q145 -8 191 -14L191 -8Q146 -3 81 -6ZM81 4Q120 1 191 6V9Q114 4 81 8Z" fill="#f8d69b"/>
+    <path d="M194 -24Q204 -8 195 21L190 17V-22Z" fill="#704533"/>
+    <path d="M154 -4L172 -5" stroke="#d3fc8b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
+</figure>
+    </section>
+    <section id="seventh" class="warmup" aria-labelledby="question">
+      <div class="wrap exercise">
+        <div class="question">
+          <div class="eyebrow"><span>6 ∶ 6</span> 算球练习 · 你的第七次发球</div>
+          <h2 id="question">这一球，哪一局会被抢攻？</h2>
+          <p>两局都是三左三右，电脑会根据顺序提前站位。第七次，你都发上旋长球到右侧底线 3 区。</p>
+          <div class="answers" role="group" aria-label="先猜一猜">
+            <button data-answer="a">只有 A 局</button>
+            <button data-answer="b">只有 B 局</button>
+            <button data-answer="same">两局一样</button>
+          </div>
+          <div id="after" hidden>
+            <h3 id="verdict" aria-live="polite" tabindex="-1"></h3>
+            <p id="explanation"></p>
+            <button class="again" id="reset">↺  重新猜</button>
+          </div>
+          <noscript>请用浏览器打开文件并允许 JavaScript 运行。网盘预览可能无法操作。</noscript>
+        </div>
+        <div class="history" aria-label="两局发球记录">
+          <div class="legend"><span>局次</span><span>前六次有效发球</span><span>第七次</span></div>
+          <div class="row" id="a">
+            <div class="line"><strong>A</strong><div class="balls" aria-label="左、右、左、右、左、右"><i>左</i><i class="r">右</i><i>左</i><i class="r">右</i><i>左</i><i class="r">右</i></div><em>右</em></div>
+            <div class="result" hidden><span></span><b></b></div>
+          </div>
+          <div class="row" id="b">
+            <div class="line"><strong>B</strong><div class="balls" aria-label="左、左、左、右、右、右"><i>左</i><i>左</i><i>左</i><i class="r">右</i><i class="r">右</i><i class="r">右</i></div><em>右</em></div>
+            <div class="result" hidden><span></span><b></b></div>
+          </div>
+          <div id="adjust" hidden>
+            <div class="switches" role="group" aria-label="发球记忆">
+              <span>记忆</span><button data-mode="pattern">也看顺序</button><button data-mode="frequency">只看次数</button><button data-mode="off">关闭</button>
+            </div>
+            <div class="switches" role="group" aria-label="打法偏好">
+              <span>打法</span><button data-style="early">抢前三板</button><button data-style="rally">稳打相持</button>
+            </div>
+          </div>
+          <p class="tip" id="hint">左右按你的视角。先选一个答案，再试着改变电脑的记忆和打法。</p>
+          <p class="tip small">取自战术实验室第 1 组固定样本。正式版根据发球频次预判，练习版还可考虑顺序。</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap routes" aria-label="继续体验">
+      <a href="./practice.html">
+        <span class="kicker">亲手重打</span><h2>算球练习 <span>↗</span></h2>
+        <p>先猜回球方向。打完一分，打开「算球手记」，换个落点重试，看看这一步值不值。</p>
+      </a>
+      <a href="./lab.html">
+        <span class="kicker">拆解对手</span><h2>战术实验室 <span>↗</span></h2>
+        <p>把长球改发到左边，看看电脑的站位、接球压力和出手选择有何变化。</p>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap"><span>九格球台　·　无需登录，比赛在浏览器内运行</span><a href="#start">回到开局 ↑</a></footer>
+  <script>// This quick exercise displays a fixed lab sample. No match state is saved.
+(() => {
+  "use strict";
+  const examples = {"pattern-early-131313":[-6,"block",0.594],"pattern-early-111333":[6,"loop",0.432],"pattern-rally-131313":[-6,"block",0.594],"pattern-rally-111333":[6,"block",0.432],"frequency-early-131313":[0,"loop",0.513],"frequency-early-111333":[0,"loop",0.513],"frequency-rally-131313":[0,"block",0.513],"frequency-rally-111333":[0,"block",0.513],"off-early-131313":[0,"block",0.553],"off-early-111333":[0,"block",0.553],"off-rally-131313":[0,"block",0.553],"off-rally-111333":[0,"block",0.553]};
+  // A direct file:// HTML link may navigate instead of downloading. Keep the
+  // original game as a literal string in the offline package only.
+  const singleGame = null;
+  if (singleGame) {
+    const file = new Blob([singleGame], {type: "text/html;charset=utf-8"});
+    document.querySelector(".download").href = URL.createObjectURL(file);
+  }
+  const by = id => document.getElementById(id);
+  const answers = document.querySelector(".answers");
+  const histories = ["131313", "111333"];
+  let mode = "pattern", style = "early", picked = "";
+
+  function update() {
+    const rows = histories.map(seq => examples[[mode, style, seq].join("-")]);
+    const attacks = rows.map(r => r[1] === "loop");
+    const key = attacks[0] === attacks[1] ? "same" : attacks[0] ? "a" : "b";
+    const answer = key === "same" ? (attacks[0] ? "两局都拉起抢攻。" : "两局都选择挡回。") :
+      (key === "b" ? "只有 B 局会抢攻。" : "只有 A 局会抢攻。");
+    const original = mode === "pattern" && style === "early";
+    by("verdict").textContent = (original ? (picked === key ? "猜对了，" : "看下一板，") : "改变条件后，") + answer;
+    const read = mode === "pattern" ?
+      "第六次都发右。此前发右后，A 局两次都接着发左，B 局两次都继续发右。B 局的电脑提前守对了方向。" :
+      mode === "frequency" ? "只看次数，三左三右没有区别。两局都居中，熟悉来球也降低了接发压力。" :
+      "关闭记忆后，电脑居中准备，也失去对熟悉来球的预判优势。";
+    const note = style === "rally" ? "偏好相持的电脑这次选择先稳住一板。" :
+      mode === "pattern" ? "它离落点更近，有余力反手拉起。" :
+      mode === "frequency" ? "两局都有余力抢先上手。" : "两局的压力都超过了这次抢攻的门槛。";
+    by("explanation").textContent = read + note;
+    rows.forEach(([offset, shot, pressure], index) => {
+      const block = by(index ? "b" : "a").querySelector(".result");
+      const side = offset === 0 ? "居中" : (offset > 0 ? "偏右" : "偏左") + " " + Math.abs(offset) + "% 台宽";
+      block.hidden = false;
+      block.querySelector("span").textContent = "电脑" + side + " · 压力 " + pressure.toFixed(3);
+      const label = block.querySelector("b");
+      label.textContent = shot === "loop" ? "反手拉起" : "反手挡回";
+      label.dataset.attack = shot === "loop" ? "yes" : "no";
+    });
+    for (const el of document.querySelectorAll("[data-mode],[data-style]")) {
+      el.setAttribute("aria-pressed", String(el.dataset.mode === mode || el.dataset.style === style));
+    }
+    by("hint").textContent = "压力越低，接球越从容。这是游戏内部指标。切换记忆或打法，比较两局的下一板。";
+  }
+
+  for (const el of document.querySelectorAll("[data-answer]")) {
+    el.addEventListener("click", () => {
+      picked = el.dataset.answer;
+      answers.hidden = true;
+      by("after").hidden = by("adjust").hidden = false;
+      update();
+      by("verdict").focus({preventScroll: true});
+      if (window.innerWidth <= 810) by("a").scrollIntoView({block: "start"});
+    });
+  }
+  for (const el of document.querySelectorAll("[data-mode],[data-style]")) {
+    el.addEventListener("click", () => {
+      mode = el.dataset.mode || mode;
+      style = el.dataset.style || style;
+      update();
+    });
+  }
+  const initialHint = by("hint").textContent;
+  by("reset").addEventListener("click", () => {
+    mode = "pattern"; style = "early"; picked = "";
+    answers.hidden = false;
+    by("after").hidden = by("adjust").hidden = true;
+    document.querySelectorAll(".result").forEach(r => { r.hidden = true; });
+    by("hint").textContent = initialHint;
+    answers.querySelector("button").focus({preventScroll: true});
+    by("seventh").scrollIntoView({block: "start"});
+  });
+})();
+</script>
+</body>
+</html>

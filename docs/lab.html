@@ -1,0 +1,2134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>九格球台 · 战术实验室｜从预判到出手</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f4f5ef;--ink:#102f31;--muted:#536965;--card:#fff;--line:#d7e1da;--brand:#006c60;--brand2:#994727;--a:#087166;--b:#a9471b;--quiet:#edf3f0;--gold:#ffc365}
+html{font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;line-height:1.65;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+body{margin:0;font-size:15px}main{max-width:1100px;margin:auto;padding:0 30px 18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.2vw,35px);letter-spacing:-.035em;line-height:1.36;margin:4px 0 6px;text-wrap:balance}h2{font-size:20px;line-height:1.5;letter-spacing:-.015em}h3{font-size:16px}p{color:var(--muted);line-height:1.8}
+[hidden]{display:none!important}
+.mast,.wordmark,.nav,.title-row,.line,.tags,.controls,.shots,.players,.take{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mast,.title-row,.line,.players{justify-content:space-between}
+.mast{padding:22px 0 16px;border-bottom:1px solid var(--line)}.wordmark{font-weight:720;font-size:20px;line-height:1.35;gap:10px}.wordmark span{font-size:13px;font-weight:500;color:var(--muted);padding-left:12px;border-left:1px solid #a9bbb3}
+.soft,footer,.small{font-size:13px;color:var(--muted)}.offline:before{display:inline-block;margin-right:7px;vertical-align:2px;width:7px;height:7px;border-radius:50%;content:'';background:var(--brand)}
+button,select{font:inherit;font-size:14px;color:var(--ink);appearance:none;cursor:pointer;white-space:normal;border:0;border-radius:9px;background:transparent;padding:9px 14px;line-height:1.6}
+button:hover:not(:disabled){background:#dce8e1}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #be6222;outline-offset:3px}button:disabled{cursor:default;color:var(--muted);background:#e0e8e3}
+.nav{gap:28px;flex-wrap:nowrap}.nav button{padding:13px 0;font-size:15px;font-weight:560;border-radius:0;color:var(--muted);border-bottom:3px solid transparent}
+.nav [aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:700}.nav button:hover:not(:disabled){background:transparent;color:var(--ink)}
+.headline{margin:23px 0 20px}.kicker,.tag{font-size:13px;color:var(--brand);font-weight:650;letter-spacing:.04em}.controls{gap:20px 28px;margin-bottom:22px;align-items:end}
+fieldset{padding:0;margin:0;border:0;min-width:0}legend,.selector{padding:0;font-size:13px;font-weight:550;color:var(--muted)}legend{margin-bottom:6px}.seg{display:inline-flex;flex-wrap:wrap;padding:3px;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:12px}
+.seg button{font-weight:560;font-size:14px;padding:7px 14px}.seg button[aria-pressed=true],.primary{background:var(--ink);color:white}
+.seg button[aria-pressed=true]:hover:not(:disabled),.primary:hover:not(:disabled){background:var(--brand)}
+.selector{margin-left:auto}select{display:block;border:1px solid var(--line);appearance:auto;background:var(--card);margin-top:6px;min-height:44px}
+.duo,.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.scene,.review,.steps{border-radius:18px;background:var(--card);box-shadow:0 1px 3px #12382e0b;border:1px solid var(--line)}
+.scene{padding:18px 22px 15px;--c:var(--a);--t:#e3f4ee}.scene.alt{--c:var(--b);--t:#fff1e7}
+.scene .line h3,.scene b,.scene strong{color:var(--c)}.scene .line{gap:5px}
+.seq{display:flex;gap:5px;align-items:center;font-weight:600}
+.seq i,.chip{display:inline-flex;align-items:center;justify-content:center;min-width:29px;height:28px;border-radius:6px;background:var(--quiet);color:var(--ink);font-weight:550;font-style:normal;font-size:13px}
+.seq i.r{background:#f9eee2;color:#863b1c}.seq i.l{background:#dfefeb;color:#085d53}
+.scene .seq i:last-child{outline:1px solid var(--c);outline-offset:1px}
+.minitable{position:relative;height:90px;margin:12px 0 9px;display:flex;align-items:flex-end}
+.half{background:var(--ink);border-radius:8px 8px 2px 2px;height:56px;position:relative;flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));color:#c2d9d3;font-size:13px}
+.half span{display:grid;place-items:center;border-right:1px dashed #72938a}.half span:last-child{border:0}
+.half .landing{font-weight:730;color:var(--ink);background:var(--gold);border-radius:50%;font-style:normal;display:grid;place-items:center;width:30px;height:30px;box-shadow:0 0 0 4px #f4db9f26}
+.racket{position:absolute;left:var(--p);bottom:53px;transform:translateX(-50%);color:var(--c);height:34px}
+.half:before{content:'';position:absolute;height:56px;left:50%;border-left:1px dotted #b3cdc8;opacity:.7}.half span:nth-child(2){z-index:2;align-self:center;line-height:1.1;text-shadow:1px 0 var(--ink),-1px 0 var(--ink),0 -2px var(--ink),0 2px var(--ink);border:0}
+.half span:last-child{border-left:1px dashed #72938a}
+.players{font-size:13px;color:var(--muted);gap:6px}.players strong{font-size:15px}
+.action{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:13px 0 9px;padding:10px 13px;background:var(--t);border-radius:10px}
+.action b{font-size:clamp(18px,2.1vw,22px)}.action span{font-size:13px;text-align:right}
+.shots{gap:3px 5px;font-size:14px;line-height:1.6}.shots span{display:inline-flex;gap:6px;align-items:center}.shots span+span:before{content:"→";color:var(--muted)}
+.scene .bottom{border-top:1px solid var(--line);margin-top:12px;padding-top:11px;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:8px;flex-wrap:wrap}.bottom b{font-size:15px}
+.take{margin:16px 0 8px;font-weight:560;font-size:15px;align-items:baseline;padding:0 4px}
+details{padding:2px 4px 0}summary{cursor:pointer;color:var(--brand);font-weight:580;font-size:14px;width:fit-content;padding:9px 0}.details{font-size:14px;display:grid;gap:7px;margin:0 0 12px;max-width:920px}.details b{color:var(--ink)}
+.review{margin:18px 0 8px;padding:22px 24px}.review p,.step p{margin-top:8px;font-size:14px}
+.primary{font-weight:580;padding:11px 18px}.jump{margin:12px 0 4px;padding:12px 5px;color:var(--brand);font-weight:bold}
+.progress{margin-top:18px;height:6px;border-radius:5px;background:var(--quiet);overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--brand)}
+.result-grid{margin-top:17px;gap:30px}.result-grid>div{min-width:0}.result-grid h3{font-size:15px}.chartrow{display:grid;grid-template-columns:80px 1fr 66px;align-items:center;gap:5px;font-size:14px;margin:9px 0}
+.chartrow b{text-align:right}.track{height:11px;background:#e9eeeb;overflow:hidden;border-radius:5px}.track span{background:#95aba3;height:100%;display:block}.track span.top{background:var(--brand)}.more{font-size:13px;color:var(--muted);margin:4px 0}
+.steps{padding:0 24px;margin-bottom:12px}.step{display:grid;grid-template-columns:135px 1fr;gap:15px;padding:23px 0}.step+.step{border-top:1px solid var(--line)}
+.tag{padding:4px 0}.tag.second{color:var(--brand2)}.tags{gap:8px;margin:10px 0 5px}.chip{padding:4px 9px;min-height:30px;height:auto;color:var(--brand);background:#e4f4eb}.chip.bad{background:#f8eee8;color:#963b19}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}td,th{border-bottom:1px solid var(--line);padding:9px 5px;text-align:right}th{font-size:13px;color:var(--muted);font-weight:550}td:first-child,th:first-child{text-align:left}.best{color:var(--brand);background:#edf7f3;font-weight:650}.advice{background:var(--quiet);border-radius:10px;padding:12px 14px;line-height:1.75;margin-top:13px;font-size:15px}.advice b{color:var(--brand)}.event{margin-top:12px;display:grid;gap:8px}
+footer{border-top:1px solid var(--line);padding:16px 0 18px;margin-top:24px}
+@media(max-width:820px){main{padding:0 20px 15px}.duo{gap:12px}.scene{padding:14px}.scene .line{gap:8px}.step{grid-template-columns:1fr;gap:5px}.controls{gap:13px}.seg button{padding:8px 10px}.selector{margin-left:0}.action{flex-wrap:wrap;gap:4px}.players{display:grid}.action b{font-size:19px}.action span{text-align:left}.result-grid{gap:18px}.review{padding:18px}.steps{padding:0 18px}}
+@media(max-width:650px){main{padding:0 15px 10px}.duo,.result-grid{grid-template-columns:1fr}.mast{padding:16px 0 11px}.nav{gap:15px;justify-content:start}.nav button{font-size:13px}.headline{margin:17px 0}.headline p{font-size:14px}.offline{display:none}.seg button{font-size:14px;padding:8px 10px;min-height:42px}.controls{gap:11px 12px}.selector{flex:auto}select{font-size:16px;min-height:50px}.players{display:flex}.line h3{font-size:14px}.scene .line{gap:6px}.seq{gap:4px}.seq i{min-width:25px}.scene .bottom{margin-top:9px;padding-top:8px}.minitable{height:77px;margin:7px 0}.half{height:48px}.half:before{height:48px}.racket{bottom:45px;height:30px}.action{margin:9px 0 6px}.action b{font-size:18px}.step{padding:15px 0}h2{font-size:18px}.review{padding:15px}.result-grid{gap:17px}th,td{font-size:12px;padding:8px 3px}.primary{width:100%}.step .title-row{gap:8px}.shots{font-size:13px}.tag{font-size:12px}.steps{padding:0 15px}.take{font-size:14px}.kicker{font-size:12px}}
+@media(max-width:365px){main{padding:0 10px}.nav{gap:12px}.nav button{font-size:12px}.seg button{padding:7px;font-size:13px}.controls{gap:9px}.scene{padding:12px}.scene .line h3{width:100%}.headline h1{font-size:23px}.players{font-size:12px}.action b{font-size:17px}.shots{font-size:12px}.steps,.review{padding-inline:12px}}
+@media(prefers-reduced-motion:no-preference){.progress span{transition:width .14s linear}.racket{transition:left .2s ease}}
+@media print{.nav,.jump,.primary,.progress{display:none}.scene,.review,.steps{break-inside:avoid}body{background:white}}
+
+.feedback{padding:13px 17px 14px;border-left:4px solid #087166;border-radius:0 12px 12px 0;margin:0 0 18px;background:#e3f0e9;line-height:1.55}
+#startup{background:#ffefd3;color:#6e3810;border-color:#bf5d10;margin-top:14px}
+.controls{margin-bottom:14px}.feedback .what{font-size:13px;color:#216055;font-weight:650}
+.quick{display:flex;gap:4px 22px;flex-wrap:wrap;margin:3px 0;font-size:14px}.quick span{flex:1 1 290px}
+.quick b{font-size:17px;color:var(--ink)}.why{font-size:14px;color:#20473f}
+@media(max-width:650px){.feedback{padding:10px 12px;line-height:1.55;margin-bottom:12px}.quick{gap:1px}.quick b{font-size:15px}.feedback .what{font-size:12px}.why{font-size:13px}.quick span{font-size:13px}.primary{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="wordmark"><svg width="25" height="25" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="currentColor"/><path d="M9 3V23 M17 3V23 M3 9H23 M3 17H23" stroke="#eff3ee" stroke-width="1.1"/><circle cx="20.5" cy="5.5" r="3" fill="#ffd067"/></svg>九格球台<span>战术实验室 02</span></div>
+ <span class="soft offline">交互修订 02 · 离线运行</span>
+</header>
+<aside class="feedback" role="alert" id="startup">交互尚未启动。请用 Edge 或 Chrome 直接打开解压后的 HTML 文件，并允许本地脚本运行。聊天窗口或网盘预览可能只显示静态页面。</aside>
+<nav aria-label="实验选择" class="nav"><button aria-pressed="true" data-page="example">现有玩法 · 预判与复盘</button><button aria-pressed="false" data-page="pilot">试验方案 · 出手前模拟</button></nav>
+<section id="example">
+ <div class="headline">
+  <div class="kicker">第 13 分　/　双方 6 平　/　你的第 7 次发球</div>
+  <h1 id="historyHeading">同一记上旋长球，电脑为什么一挡一拉？</h1>
+  <p>两场都打到 6 平，你都向左、向右各发了三次。两组顺序不同。你在下方，落点左右一律按你的视角。</p>
+ </div>
+ <div class="controls">
+  <fieldset><legend>电脑怎么记</legend><div class="seg" id="read">
+   <button data-v="pattern" aria-pressed="true">也看顺序</button>
+   <button data-v="frequency" aria-pressed="false">只看次数</button>
+   <button data-v="off" aria-pressed="false">关闭记忆</button>
+  </div></fieldset>
+  <fieldset><legend>你这次发到哪</legend><div class="seg" id="zone">
+   <button data-v="1" aria-pressed="false">左侧 1 区</button>
+   <button data-v="3" aria-pressed="true">右侧 3 区</button>
+  </div></fieldset>
+  <fieldset><legend>电脑的主战术</legend><div class="seg" id="tempo">
+   <button data-v="early" aria-pressed="true">抢前三板</button>
+   <button data-v="rally" aria-pressed="false">稳打相持</button>
+  </div></fieldset>
+  <label class="selector">随机样本<select id="sample"><option value="7">第 1 组</option><option value="1">第 2 组</option><option value="8">第 3 组</option></select></label>
+ </div>
+ <div class="feedback" role="status" id="feedback" aria-atomic="true"></div>
+ <div class="duo" id="pair" aria-live="polite"></div>
+ <div class="take" id="explain" aria-live="polite"></div>
+ <details>
+  <summary>电脑怎么从预判走到这一拍？</summary>
+  <div class="details" id="mechanism"></div>
+ </details>
+ <section class="review">
+  <div class="title-row">
+   <div><div class="kicker">同一分的另一种打法</div><h2>换条线，赢下这一分的机会会变吗？</h2></div>
+   <button id="reroll" class="primary">两场各复算 4,096 对</button>
+  </div>
+  <p>每场都回到发球前，分别试发 1 区和 3 区。同一对共用随机起点，后续我方按预案回 5 区。电脑根据各自的来球重新选招。</p>
+  <div class="progress" hidden id="rbar"><span></span></div>
+  <div id="replay" role="status"></div>
+ </section>
+ <button class="jump" data-goto="pilot">如果把模拟放到出手之前，会怎样？　→</button>
+</section>
+<section id="pilot" hidden>
+ <div class="headline">
+  <div class="kicker">独立试验　/　双方 1 平　/　程序代替玩家接发</div>
+  <h1>预案想抢攻，这一球还要拉吗？</h1>
+  <p>这次让程序在你这一侧先试打，再出手。双方右手。电脑在中线用反手发弱上旋长球，落在你右侧底线 9 区。你准备用正手拉起。选完自动试打，只有点击执行才记这一分。</p>
+ </div>
+ <div class="controls">
+  <fieldset><legend>发球前你的站位</legend><div class="seg" id="guard">
+   <button data-v="-1" aria-pressed="false">偏左</button>
+   <button data-v="0" aria-pressed="true">居中</button>
+   <button data-v="1" aria-pressed="false">偏右</button>
+  </div></fieldset>
+  <fieldset><legend>计划回到对方哪一格</legend><div class="seg" id="aim">
+   <button data-v="3" aria-pressed="true">右侧底线 3 区</button>
+   <button data-v="5" aria-pressed="false">中路 5 区</button>
+  </div></fieldset>
+ </div>
+ <div class="feedback" role="status" id="pilotFeedback" aria-atomic="true"></div>
+ <div class="steps">
+  <section class="step">
+   <div class="tag">第一层　·　筛选</div>
+   <div><h2>哪些动作能用？</h2><div id="legals"></div></div>
+  </section>
+  <section class="step">
+   <div class="tag second">第二层　·　试打</div>
+   <div><div class="title-row"><h2>哪种回球更容易赢下这一分？</h2><button class="primary" id="evaluate">每种复算 2,048 次</button></div>
+    <p>三个动作使用相同的随机起点。只改变接发动作，之后我方按预案打 5 区。比分停在 1 平。</p>
+    <div class="progress" hidden id="tbar"><span></span></div>
+    <div id="estimates" role="status"></div>
+   </div>
+  </section>
+  <section class="step">
+   <div class="tag">第一层　·　执行</div>
+   <div><div class="title-row"><h2>保留预案还是换招？</h2><button id="playone" class="primary" disabled>执行这一分</button></div>
+   <p>本试验约定，候选动作的模拟得分率比原预案高至少 2 个百分点才换招。这个门槛只用于演示，未经调优。</p>
+   <div id="suggest" role="status"></div><div id="played" role="status"></div>
+   </div>
+  </section>
+ </div>
+ <details><summary>为什么这项试验要把模拟和实打分开？</summary>
+  <div class="details">
+   <p>出手前，程序在独立副本中取得接发快照。只用快照和新随机数试算，不读取本次实打会发生的结果。切换站位或目标会自动重新试算。试算完成后，主局再检查是否仍轮到我方，以及所选动作是否合法。</p>
+   <p>一次试算比较 3 个动作，每种 2,048 次，共 6,144 次。只有点击执行后那一分进入主局。更换站位或落点会重建这个 1 平的局面。</p>
+   <p>这是为说明设计而做的原型，控制的是玩家一侧。原练习版电脑仍按规则回球。两边的数值和动作逻辑有差异，这里的效果不能直接推给电脑一侧。</p>
+  </div>
+ </details>
+ <button class="jump" data-goto="example">←　回到发球预判</button>
+</section>
+<footer><b>实验范围</b>　以《九格球台 · 算球练习》为基础。标准球员，关闭主战术复盘以隔离其他调整。所有比分与概率均来自游戏内推演，未使用真人对局或大模型。<span id="health"></span></footer>
+</main>
+<script>// players.js
+(() => {
+  "use strict";
+
+  // A released ID identifies one fixed simulation profile. Add a new ID for a revised model.
+  const classics = {
+    ML001: {
+      id: "ML001", name: "马龙", handedness: "right", signature: "pivot",
+      description: "短球控制，第三板寻找侧身正手进攻；侧身后要保护正手大角。",
+      tip: "试试第三板抢攻。反手位出台球给了侧身机会，也给对手留下变线空间。",
+      sourceLabel: "国际乒联比赛观察", sourceUrl: "https://www.ittf.com/2019/12/14/dragon-roars-masterclass-secures-final-place/",
+      ratings: { forehand: 90, backhand: 69, topspin: 85, backspin: 74, overTable: 77, closeTable: 70 },
+      plan: { opening: "short", receive: "control", third: "attack", rally: "steady" }
+    },
+    MsS001: {
+      id: "MsS001", name: "松岛辉空", handedness: "left", signature: "counter",
+      description: "近台反手抢早反击，缩短对手还原时间；提早出手也会增加失误风险。",
+      tip: "试试接发抢攻或持续进攻。观察反手位遇到长球时，抢早变线能给对手留下多少准备时间。",
+      sourceLabel: "松岛辉空自述", sourceUrl: "https://www.butterfly.co.jp/takurepo/interview/detail/027791.html",
+      ratings: { forehand: 73, backhand: 90, topspin: 79, backspin: 65, overTable: 72, closeTable: 86 },
+      plan: { opening: "long", receive: "attack", third: "attack", rally: "attack" }
+    }
+  };
+  for (const model of Object.values(classics)) {
+    Object.freeze(model.ratings);
+    Object.freeze(model.plan);
+    Object.freeze(model);
+  }
+  const skills = Object.freeze([
+    ["forehand", "正手"], ["backhand", "反手"], ["topspin", "上旋球"],
+    ["backspin", "下旋球"], ["overTable", "台内球"], ["closeTable", "近台球"]
+  ]);
+  globalThis.PingPlayers = Object.freeze({ classics: Object.freeze(classics), skills });
+})();
+
+;
+// spin.js
+(() => {
+  "use strict";
+
+  // Names follow the server's point of view. Vertical and lateral axes coexist.
+  // 8 directions × 2 strengths + exactly one no-spin state. This is a game rule,
+  // not a measured trajectory, probability or rpm estimate.
+  const catalogue = Object.create(null);
+  const verticals = {back:"下旋", top:"上旋", side:"侧旋"};
+  const laterals = {none:0, left:-1, right:1};
+  const directions = {none:"", left:"左侧", right:"右侧"};
+  const freeze = Object.freeze;
+  catalogue.none = freeze({id:"none", label:"不转", power:"none", vertical:"flat", lateral:"none",
+    spin:"neutral", action:"serveFlat", side:0});
+  for (const power of ["weak","strong"]) {
+    for (const vertical of Object.keys(verticals)) {
+      for (const lateral of Object.keys(laterals)) {
+        if (vertical === "side" && lateral === "none") continue;
+        const id = power + "-" + vertical + (lateral === "none" ? "" : "-" + lateral);
+        const direction = directions[lateral] + (vertical === "side" ? "旋" : verticals[vertical]);
+        catalogue[id] = freeze({id, label:(power === "strong" ? "强" : "弱") + direction,
+          power, vertical, lateral, side:laterals[lateral], spin:vertical === "side" ? "neutral" : vertical+"spin",
+          action:vertical === "side" ? "serveFlat" : vertical === "top" ? "serveTop" : "serveBack"});
+      }
+    }
+  }
+  freeze(catalogue);
+  function get(id) { return typeof id === "string" && Object.hasOwn(catalogue,id) ? catalogue[id] : null; }
+  function make(power,vertical,lateral) {
+    if (power === "none") return catalogue.none;
+    return get(power+"-"+vertical+(lateral === "none" ? "" : "-"+lateral));
+  }
+  function base(action) {
+    return get(action === "serveTop" ? "weak-top" : action === "serveBack" ? "weak-back" : "none");
+  }
+
+  // Distance from first landing on the opposite half to the projected second bounce.
+  // Slower no-spin serves can be kept short from the middle band. A deep target
+  // cannot acquire short-ball effects just by selecting a spin type.
+  function secondDistance(spin) {
+    if (spin.power === "none") return 0.234;
+    if (spin.vertical === "back") return spin.power === "strong" ? 0.225 : 0.293;
+    if (spin.vertical === "side") return spin.power === "strong" ? 0.275 : 0.286;
+    return spin.power === "strong" ? 0.427 : 0.367;
+  }
+  function secondBounce(spin, depth, player) {
+    const d = secondDistance(spin);
+    const fromEnd = player ? depth : 1-depth;
+    return {short:fromEnd >= d, projection:player ? depth-d : depth+d};
+  }
+  function preview(spin,zone) {
+    const row = Math.floor((zone-1)/3);
+    const center = (row+.5)/6 + (spin.spin === "backspin" ? .034 : 0);
+    const diff = center-secondDistance(spin);
+    return diff > .0115 ? "二跳留台" : diff < -.0115 ? "二跳出台" : "半出台边缘";
+  }
+  function turn(spin,player) {
+    return (player ? 1 : -1) * spin.side * (spin.power === "strong" ? .086 : .046);
+  }
+  // Opponent pool is chosen before seeing the human's receive position.
+  function pick(pool,planned,random) {
+    if (get(pool)) return get(pool);
+    if (pool !== "mixed") return base(planned);
+    const r = random();
+    if (r < .15) return catalogue.none;
+    const direction = r < .28 ? "side" : planned === "serveBack" ? "back" : "top";
+    const side = random();
+    return make(random() < .42 ? "strong" : "weak",direction,
+      direction === "side" ? (side < .5 ? "left" : "right") : side < .28 ? "left" : side < .56 ? "right" : "none");
+  }
+
+  globalThis.PingSpin = freeze({catalogue,get,make,base,pick,secondDistance,secondBounce,preview,turn});
+})();
+
+;
+// exchange.js
+(() => {
+  "use strict";
+
+  const labels = Object.freeze({
+    serveBack: "发下旋球", serveTop: "发上旋球", serveFlat: "发不转球", push: "搓球控制", flick: "台内挑打",
+    reloop: "反拉弧圈",
+    loop: "拉球起板", block: "借力挡回", counter: "迎前反带", drive: "快带衔接", finish: "发力冲杀"
+  });
+  const shortLabels = Object.freeze({
+    serveBack: "下旋", serveTop: "上旋", serveFlat: "不转", push: "搓控", flick: "挑打", loop: "拉起", reloop: "反拉",
+    block: "挡回", counter: "反带", drive: "快带", finish: "冲杀"
+  });
+  const branches = {
+    longTop: { label: "接到上旋长发球", actions: ["block", "drive", "loop"] },
+    attacked: { label: "对方已上手（反拉需出台）", actions: ["block", "counter", "reloop"] },
+    shortBack: { label: "接到台内下旋球", actions: ["push", "flick"] },
+    shortFlat: { label: "不转或纯侧旋留台", actions: ["push", "flick", "drive"] },
+    longFlat: { label: "不转或纯侧旋出台", actions: ["drive", "loop"] },
+    looseBack: { label: "下旋出台，来球较弱", actions: ["push", "loop", "finish"] },
+    looseTop: { label: "上旋出台，来球较弱", actions: ["drive", "loop", "finish"] }
+  };
+  for (const branch of Object.values(branches)) {
+    Object.freeze(branch.actions);
+    Object.freeze(branch);
+  }
+  Object.freeze(branches);
+
+  // These style keys are shared with flight speed, spin and risk in the match engine.
+  const styles = Object.freeze({
+    serveBack: "short", serveTop: "long", serveFlat: "flat", push: "control", flick: "attack", reloop: "attack",
+    loop: "attack", block: "steady", counter: "attack", drive: "steady", finish: "attack"
+  });
+
+  function canFinish(number, incoming) {
+    return number >= 3 && incoming && !incoming.short && !incoming.attacking &&
+      incoming.pressure <= 0.42 && ["push", "block", "drive"].includes(incoming.action);
+  }
+
+  function resolve({number, incoming, exchange = false, intent, fallback = {}, manual = null}) {
+    if (number === 1 || !incoming) {
+      const planned = intent === "long" ? "serveTop" : "serveBack";
+      const options = ["serveBack", "serveTop", "serveFlat"];
+      const action = options.includes(manual) ? manual : planned;
+      return {phase:"serve", action, label:labels[action], style:styles[action], context:null,
+        planned, options, manual: action !== planned,
+        usedFallback:false, reason:"落点决定长短，发球旋转可以单独选择。"};
+    }
+    const aggressive = intent === "attack" || intent === "finish";
+    let context = null;
+    let options;
+    let action;
+    let reason;
+    if (number === 2 && !incoming.short && incoming.spin === "topspin") {
+      context = "longTop";
+      action = aggressive ? "loop" : "block";
+      reason = "上旋长球出台，可以借力挡、快带或迎球拉起。";
+    } else if (incoming.attacking) {
+      context = "attacked";
+      action = aggressive ? "counter" : "block";
+      reason = incoming.short ? "对方在台内抢攻，空间有限，可挡回或反带。"
+        : "对方已上手。挡回稳，反带抢时间，反拉需要更好的站位。";
+    } else if (incoming.spin === "neutral") {
+      context = incoming.short ? "shortFlat" : "longFlat";
+      action = incoming.short ? (aggressive ? "flick" : "push") : (aggressive ? "loop" : "drive");
+      reason = incoming.short ? "来球没有上下旋，二跳留台。可搓控、挑打或快带。" : "没有上下旋，球已出台。可快带或拉起。";
+    } else if (incoming.short && incoming.spin === "backspin") {
+      context = "shortBack";
+      action = aggressive ? "flick" : "push";
+      reason = "台内下旋，可继续搓控，也可挑打抢先上手。";
+    } else if (canFinish(number, incoming)) {
+      const backspin = incoming.spin === "backspin";
+      context = backspin ? "looseBack" : "looseTop";
+      action = aggressive ? "loop" : (backspin ? "push" : "drive");
+      if (intent === "finish") action = "finish";
+      reason = "来球出台且压力小，可以发力冲杀。球速更快，触网风险也更高。";
+    } else if (incoming.spin === "backspin") {
+      action = aggressive ? "loop" : "push";
+      options = ["push", "loop"];
+      reason = "下旋出台，可以拉起，也可以搓回去等下一板。";
+    } else {
+      action = aggressive ? (incoming.short ? "flick" : "loop") : "drive";
+      options = incoming.short ? ["drive", "flick"] : ["drive", "loop"];
+      reason = incoming.short ? "上旋落在近网，可向前拨带或挑打。" : "根据回球节奏快带衔接，或加力拉球。";
+    }
+
+    if (context) options = branches[context].actions;
+    if (context === "attacked" && incoming.short) options = ["block","counter"];
+    const requested = context && fallback?.[context];
+    const planned = options.includes(requested) ? requested : action;
+    action = options.includes(manual) ? manual : planned;
+    const usedFallback = requested === action;
+    if (usedFallback) reason = "专项预案生效。" + branches[context].label + "，" + labels[action] + "。";
+    if (requested === "reloop" && incoming.short) reason = "这球未出台，反拉空间不足，改用" + labels[action] + "。";
+    if (action !== planned) reason = "本板从" + labels[planned] + "改为" + labels[action] + "。下一板继续按预案判断。";
+    // Even a fourth or fifth consecutive push can still be part of the opening.
+    const open = exchange || context === "longTop" || context === "attacked" || action !== "push";
+    return {phase:open ? "rally" : "opening", action, label:labels[action], style:styles[action],
+      context, usedFallback, reason, planned, options, manual: action !== planned};
+  }
+
+  globalThis.PingExchange = Object.freeze({resolve, labels, shortLabels, branches, canFinish});
+})();
+
+;
+// playbook.js
+(() => {
+  "use strict";
+
+  const PREFIX = "rally-club.playbook.v1.";
+  const contexts = Object.keys(globalThis.PingExchange.branches);
+  const historyLimit = 8;
+  const shotLimit = 12;
+  let sequence = 0;
+
+  function makeId() {
+    if (typeof globalThis.crypto?.randomUUID === "function") return globalThis.crypto.randomUUID();
+    sequence += 1;
+    return Date.now().toString(36) + "-" + sequence.toString(36) + "-" + Math.random().toString(36).slice(2);
+  }
+
+  function validId(value) {
+    return typeof value === "string" && /^[a-zA-Z0-9_-]{1,96}$/.test(value);
+  }
+
+  function validSide(side) {
+    return side === "player" || side === "cpu";
+  }
+
+  function allows(context, action) {
+    const branch = globalThis.PingExchange?.branches?.[context];
+    return contexts.includes(context) && Array.isArray(branch?.actions) && branch.actions.includes(action);
+  }
+
+  function readPoint(raw, playerId) {
+    if (!raw || !validId(raw.id) || raw.playerId !== playerId || !validId(raw.cpuId)
+      || !validSide(raw.server) || !validSide(raw.winner) || !Array.isArray(raw.shots) || !raw.shots.length) return null;
+    const shots = [];
+    const labels = globalThis.PingExchange?.labels;
+    for (const shot of raw.shots.slice(0, shotLimit)) {
+      const expectedSide = shots.length % 2 === 0 ? raw.server : (raw.server === "player" ? "cpu" : "player");
+      if (!shot || shot.number !== shots.length + 1 || shot.side !== expectedSide
+        || !(shot.context === null || allows(shot.context, shot.action))
+        || !labels || typeof shot.action !== "string" || !Object.hasOwn(labels, shot.action)
+        || !(shot.zone === null || (Number.isInteger(shot.zone) && shot.zone >= 1 && shot.zone <= 9))) return null;
+      const entry={number:shot.number,side:shot.side,context:shot.context,action:shot.action,zone:shot.zone};
+      if (shot.number===1 && globalThis.PingSpin?.get(shot.spinId)?.action===shot.action) entry.spinId=shot.spinId;
+      shots.push(entry);
+    }
+    const guard = [-1, 0, 1].includes(raw.guard) ? raw.guard : null;
+    return {id: raw.id, playerId, cpuId: raw.cpuId, server: raw.server, winner: raw.winner, guard, shots};
+  }
+
+  function sanitize(data, playerId) {
+    const rules = {}, history = [];
+    if (data?.version === 1) {
+      for (const context of contexts) {
+        const action = data.rules?.[context];
+        if (allows(context, action)) rules[context] = action;
+      }
+      if (Array.isArray(data.history)) {
+        const ids = new Set();
+        for (const row of data.history) {
+          const point = readPoint(row, playerId);
+          if (!point || ids.has(point.id)) continue;
+          history.push(point);
+          ids.add(point.id);
+          if (history.length === historyLimit) break;
+        }
+      }
+    }
+    return {version: 1, rules, history};
+  }
+
+  function browserStorage() {
+    try { return globalThis.localStorage; } catch { return null; }
+  }
+
+  function create(storage = browserStorage()) {
+    const memory = new Map();
+    if (typeof storage?.getItem !== "function" || typeof storage?.setItem !== "function") storage = null;
+    if (storage && typeof storage.removeItem === "function") {
+      const probe = PREFIX + "test." + makeId();
+      try {
+        storage.setItem(probe, "1");
+        storage.removeItem(probe);
+      } catch { storage = null; }
+    }
+
+    function load(playerId) {
+      if (!validId(playerId)) return sanitize(null, playerId);
+      if (storage) {
+        let value;
+        try { value = storage.getItem(PREFIX + playerId); } catch { storage = null; }
+        if (storage) {
+          let parsed;
+          try { parsed = JSON.parse(value); } catch { parsed = null; }
+          const data = sanitize(parsed, playerId);
+          memory.set(playerId, data);
+          return data;
+        }
+      }
+      return memory.get(playerId) || sanitize(null, playerId);
+    }
+
+    function save(playerId, data) {
+      memory.set(playerId, data);
+      if (storage) {
+        try { storage.setItem(PREFIX + playerId, JSON.stringify(data)); }
+        catch { storage = null; }
+      }
+    }
+
+    function get(playerId) {
+      const result = load(playerId);
+      // Return detached snapshots so readers cannot change memory-mode history or rules.
+      const {rules, history} = sanitize(result, playerId);
+      return {rules, history, storageMode: storage ? "local" : "memory"};
+    }
+
+    function setRules(playerId, patch) {
+      if (!validId(playerId) || !patch || typeof patch !== "object" || Array.isArray(patch)) return false;
+      const entries = Object.entries(patch);
+      if (!entries.length || !entries.every(([context, action]) =>
+        contexts.includes(context) && (action === null || allows(context, action)))) return false;
+      const data = load(playerId);
+      for (const [context, action] of entries) {
+        if (action === null) delete data.rules[context];
+        else data.rules[context] = action;
+      }
+      save(playerId, data);
+      return true;
+    }
+
+    function setRule(playerId, context, action) {
+      return typeof context === "string" && setRules(playerId, {[context]: action});
+    }
+
+    function record(playerId, entry) {
+      if (!validId(playerId) || !entry) return false;
+      const point = readPoint({...entry, id: makeId()}, playerId);
+      if (!point) return false;
+      const data = load(playerId);
+      data.history.unshift(point);
+      data.history.length = Math.min(data.history.length, historyLimit);
+      save(playerId, data);
+      return true;
+    }
+
+    return {get, setRule, setRules, record};
+  }
+
+  globalThis.PingPlaybook = { create };
+})();
+
+;
+// opponent.js
+(() => {
+  "use strict";
+
+  const memoryChoices = Object.freeze([0, 2, 4, 6, 8, 12]);
+  const reviewChoices = Object.freeze([0, 1, 2, 4, 6]);
+  const tempoNames = Object.freeze({ early: "抢前三板", rally: "稳打相持" });
+  const handNames = Object.freeze({ forehand: "正手", backhand: "反手" });
+  const otherHand = hand => hand === "forehand" ? "backhand" : "forehand";
+  const defaultOptions = { memory: 6, review: 4, start: "auto", readMode: "frequency", servePool:"classic" };
+  const storagePrefix = "pingpong-singles:opponent:v1:";
+
+  function defaults(ratings) {
+    return Object.freeze({ ...defaultOptions, ratings });
+  }
+
+  function validate(options, original) {
+    if (!options || !memoryChoices.includes(options.memory) || !reviewChoices.includes(options.review)
+      || !["auto", "early", "rally"].includes(options.start)) return null;
+    const readMode = options.readMode ?? defaultOptions.readMode;
+    const servePool = options.servePool ?? defaultOptions.servePool;
+    if (!["frequency","pattern"].includes(readMode) ||
+        !(["classic","mixed"].includes(servePool) || globalThis.PingSpin?.get(servePool))) return null;
+    const ratings = {};
+    for (const key of Object.keys(original)) {
+      const value = options.ratings?.[key];
+      if (!Number.isInteger(value) || value < 50 || value > 95) return null;
+      ratings[key] = value;
+    }
+    return Object.freeze({ memory: options.memory, review: options.review, start: options.start,readMode,servePool,
+      ratings: Object.freeze(ratings) });
+  }
+
+  // Each CPU profile has its own practice settings. The published player ratings stay immutable.
+  function createSettings(storage) {
+    const local = new Map();
+    if (typeof storage?.getItem !== "function" || typeof storage?.setItem !== "function") storage = null;
+    function get(id, original) {
+      if (storage) {
+        let stored;
+        try { stored = storage.getItem(storagePrefix + id); } catch { storage = null; }
+        if (storage) {
+          let data;
+          try { data = JSON.parse(stored); } catch { data = null; }
+          const valid = validate(data, original);
+          local.set(id, valid || defaults(original));
+        }
+      }
+      return local.get(id) || defaults(original);
+    }
+
+    function save(id, original, options) {
+      const next = validate(options, original);
+      if (!next) return false;
+      local.set(id, next);
+      if (storage) {
+        try { storage.setItem(storagePrefix + id, JSON.stringify(next)); } catch { storage = null; }
+      }
+      return true;
+    }
+
+    return { get, save, get persistent() { return Boolean(storage); } };
+  }
+
+  // Opening strength rewards the serve, over-table touch and a finishing wing.
+  // Staying in a rally also requires a dependable weaker wing and close-table transitions.
+  function assess(own, rival, preset) {
+    const strong = own.forehand >= own.backhand ? "forehand" : "backhand";
+    const weak = otherHand(strong);
+    const opening = 0.42 * own.overTable + 0.26 * own.backspin + 0.2 * own[strong] + 0.12 * own.topspin;
+    const sustained = 0.35 * own[weak] + 0.32 * own.closeTable + 0.33 * own.topspin;
+    const tendency = preset ? (preset.receive === "attack" ? 7 : -7) : 0;
+    const tempo = opening + tendency > sustained + 1 ? "early" : "rally";
+    const strongEdge = own[strong] - rival[strong];
+    const weakEdge = own[weak] - rival[weak];
+    // Prefer the player's strength unless the other wing gives a genuine relative advantage.
+    const wing = strongEdge < 0 && weakEdge >= strongEdge + 4 ? weak : strong;
+    return Object.freeze({ tempo, strong, wing, strongEdge, weakEdge,
+      balanced: own.forehand === own.backhand });
+  }
+
+  function suggestedPlan(assessment) {
+    if (assessment.tempo === "early") {
+      return { opening: "long", receive: "attack", third: "finish", rally: "attack" };
+    }
+    return { opening: "short", receive: "control", third: "control", rally: "steady" };
+  }
+
+  function baselineReason(assessment) {
+    const strong = handNames[assessment.strong];
+    const wing = handNames[assessment.wing];
+    const difference = edge => edge === 0 ? "持平" : (edge > 0 ? "领先" : "落后") + Math.abs(edge) + "点";
+    if (assessment.balanced) {
+      return "自身正反手均衡，先试探对方" + wing + "。";
+    }
+    if (assessment.strong !== assessment.wing) {
+      return strong + "虽是强项，对拼却" + difference(assessment.strongEdge) + "。" +
+        "换成" + wing + "对" + wing + "，" + difference(assessment.weakEdge) + "。";
+    }
+    return strong + "是强项，先争取打成" + strong + "对" + strong + "。";
+  }
+
+  // Only completed legal human serves can enter this window. Count transitions
+  // out of the most recent lane, excluding it as an origin. Two precedents are
+  // required. One pseudo-observation uses the marginal distribution as a prior.
+  function readServes(serves, mode = "frequency") {
+    const lanes = [0, 0, 0];
+    const next = [0,0,0], styles = Object.create(null);
+    const last = serves.length ? (serves[serves.length-1].zone-1)%3 : -1;
+    for (let i=0;i<serves.length;i++) {
+      const serve=serves[i], col=(serve.zone-1)%3;
+      lanes[col]++;
+      if (i && (serves[i-1].zone-1)%3 === last) next[col]++;
+      styles[serve.style] = (styles[serve.style] || 0) + 1;
+    }
+    const count = serves.length;
+    const confidence = count < 2 ? 0 : Math.min(1, count / 4);
+    const precedents = next[0]+next[1]+next[2];
+    const conditional = mode === "pattern" && precedents >= 2;
+    const marginal = lanes.map(n=>count ? n/count : 1/3);
+    const probability = conditional ? next.map((n,i)=>(n+marginal[i])/(precedents+1)) : marginal;
+    const shift = confidence ? (probability[2] - probability[0]) * 0.09 * confidence : 0;
+    const forecast = Object.freeze({mode, count, last, confidence, precedents, conditional,
+      lanes:Object.freeze(lanes), next:Object.freeze(next), probability:Object.freeze(probability), shift});
+    return {confidence, count, shift, styles, forecast};
+  }
+
+  function createMatch(options, rival, preset, checkpoint = null) {
+    const assessment = assess(options.ratings, rival, preset);
+    const playerServes = checkpoint ? checkpoint.serves.slice() : [];
+    const cpuServes = [];
+    let reading = readServes(playerServes,options.readMode);
+    let tempo = checkpoint?.tempo || (options.start === "auto" ? assessment.tempo : options.start);
+    let wing = checkpoint?.wing || assessment.wing;
+    let points = 0;
+    const block = [];
+    const shortPoints = { player: 0, cpu: 0 };
+    const longPoints = { player: 0, cpu: 0 };
+    const reads = { player: { right: 0, wrong: 0 }, cpu: { right: 0, wrong: 0 } };
+    let lastChange = null;
+    let totalChanges = 0;
+    const reports = [];
+
+    function review(matchOver) {
+      // A per-point review compares the last two results under this plan.
+      // A single miss should never be enough to abandon it.
+      if (block.length < 2) return;
+      const wins = block.filter(point => point.won).length;
+      const losses = block.length - wins;
+      const earlyLosses = block.filter(point => !point.won && point.early).length;
+      const tried = block.filter(point => point.targeted);
+      const effective = tried.filter(point => point.won).length;
+      const changed = !matchOver && losses > wins;
+      const previous = { tempo, wing };
+      let change = matchOver ? "本局结束" : "维持当前打法";
+      let evidence = !losses ? "这段没有失分" : !earlyLosses ? "失分都在第 4 板及以后"
+        : earlyLosses === losses ? "失分都在前三板内" : "前三板内丢了 " + earlyLosses + " 分";
+      if (changed && tried.length >= 2 && effective * 2 < tried.length && lastChange !== "wing") {
+        evidence = "压到你" + handNames[wing] + "的 " + tried.length + " 分里只拿下 " + effective + " 分";
+        wing = otherHand(wing);
+        change = "改压" + handNames[wing];
+        lastChange = "wing";
+      } else if (changed) {
+        tempo = tempo === "early" ? "rally" : "early";
+        change = "转为" + tempoNames[tempo];
+        lastChange = "tempo";
+      } else {
+        lastChange = null;
+      }
+      // Preserve actual changes. Routine checks should not bury an earlier tactical decision.
+      if (changed) totalChanges++;
+      if (reports.length && !reports[0].changed) reports.shift();
+      const first = points - block.length + 1;
+      reports.unshift(Object.freeze({ first, points, wins, losses, change, evidence, changed,
+        previous: Object.freeze(previous), next: Object.freeze({ tempo, wing }) }));
+      if (reports.length > 12) reports.pop();
+      if (options.review === 1 && !changed) block.shift();
+      else block.length = 0;
+    }
+
+    function finishPoint(winner, number, serve, targeted, matchOver, guard = 0) {
+      if (serve?.zone) {
+        const lane = (serve.zone - 1) % 3 - 1;
+        if (guard && lane) {
+          const receiver = serve.side === "player" ? "cpu" : "player";
+          reads[receiver][guard === lane ? "right" : "wrong"]++;
+        }
+        if (serve.side === "player" && options.memory) {
+          const style = serve.spinId || (serve.action === "serveBack" ? "short" : serve.action === "serveTop" ? "long" : "flat");
+          playerServes.push({ zone: serve.zone, style });
+          if (playerServes.length > options.memory) playerServes.shift();
+          reading = readServes(playerServes,options.readMode);
+        } else if (serve.side === "cpu") {
+          cpuServes.push(serve.zone);
+          if (cpuServes.length > 6) cpuServes.shift();
+        }
+      }
+      points++;
+      const totals = number <= 3 ? shortPoints : longPoints;
+      totals[winner]++;
+      if (options.review) {
+        block.push({ won: winner === "cpu", early: number <= 3, targeted });
+        if (points % options.review === 0) review(matchOver);
+      }
+    }
+
+    function readBonus(style, col) {
+      if (!reading.confidence) return 0;
+      return reading.confidence * (0.022 * (reading.styles[style] || 0)/reading.count +
+        0.035 * reading.forecast.probability[col]);
+    }
+
+    function intent({ number, incoming, pressure, hand, random }) {
+      const early = tempo === "early";
+      if (number === 1) {
+        const favorsTouch = options.ratings.overTable >= 82 && options.ratings.backspin >= 80;
+        const shortChance = early ? (favorsTouch ? 0.58 : 0.24) : 0.79;
+        return random() < shortChance ? "short" : "long";
+      }
+      const favored = hand === wing;
+      const touch = incoming.short ? options.ratings.overTable : options.ratings.closeTable;
+      const skill = (options.ratings[hand] + touch - 150) / 220;
+      const ready = pressure < 0.4 + skill + (favored ? 0.07 : -0.05) + (early ? 0.045 : 0);
+      const opportunity = globalThis.PingExchange.canFinish(number, incoming);
+      if (ready && opportunity && (early && number <= 3 || favored && number >= 5)) return "finish";
+      if (incoming.attacking) return ready && (early || favored) ? "attack" : "steady";
+      if (number <= 3) {
+        if (early && ready) return "attack";
+        if (number === 3 && favored && ready && !incoming.short) return "attack";
+        return "control";
+      }
+      if (incoming.short && !early && number < 6) return "control";
+      return ready && (early || favored || number >= 6) ? "attack" : "steady";
+    }
+
+    function placement(style, playerX, playerHand, serve, random, contactX = 0.5, pressure = 0, cramped = 0) {
+      // A serve is committed independently of the player's preselected receive position.
+      const targetRight = (wing === "forehand") === (playerHand === "right");
+      const openRight = playerX < 0.5;
+      const pulledWide = !serve && Math.abs(playerX - 0.5) > 0.14;
+      // A pressured wide return is likelier to travel diagonally. The sender can
+      // set up the next ball, but a change down the line is always possible.
+      const wideContact = !serve && Math.abs(contactX - 0.5) > 0.19;
+      const crossWeight = wideContact ? Math.min(0.65, 0.12 + 0.55 * pressure +
+        (80 - options.ratings.closeTable) * 0.0025 + (tempo === "rally" ? 0.05 : 0)) : 0;
+      const diagonalMatchesPlan = (contactX < 0.5) === targetRight;
+      const followPlan = 0.78 * (1 - crossWeight) + (diagonalMatchesPlan ? crossWeight : 0);
+      const right = pulledWide && random() < 0.6 ? openRight : random() < followPlan ? targetRight : !targetRight;
+      // When the forehand/backhand crossover is jammed, use a safer angle more often.
+      const wide = random() < (tempo === "early" ? 0.82 : 0.69) * (1-.58*cramped);
+      const x = wide ? (right ? 0.77 + random() * 0.15 : 0.08 + random() * 0.15) : 0.25 + random() * 0.5;
+      const short = style === "short" || (style === "flat" && random() < .70) || (style === "control" && random() < 0.65);
+      return [x, short ? 0.54 + random() * 0.1 : 0.68 + random() * 0.25];
+    }
+
+    function snapshot() {
+      return Object.freeze({
+        assessment, tempo, wing, points, totalChanges,
+        shortPoints: Object.freeze({ ...shortPoints }), longPoints: Object.freeze({ ...longPoints }),
+        reads: Object.freeze({ player: Object.freeze({ ...reads.player }), cpu: Object.freeze({ ...reads.cpu }) }),
+        untilReview: options.review ? Math.max(2, options.review) - block.length : 0,
+        reports: Object.freeze([...reports]), offset: reading.shift, forecast:reading.forecast,
+        playerServes: Object.freeze(playerServes.map(serve => serve.zone)),
+        cpuServes: Object.freeze([...cpuServes])
+      });
+    }
+
+    function saveForPractice() {
+      return {tempo,wing,serves:playerServes.slice()};
+    }
+    return { snapshot, readBonus, finishPoint, intent, placement,saveForPractice };
+  }
+
+  globalThis.PingOpponent = Object.freeze({
+    memoryChoices, reviewChoices, tempoNames, handNames, defaults, createSettings, createMatch,
+    assess, suggestedPlan, baselineReason,
+    forecast(zones,mode="frequency") {
+      if (!Array.isArray(zones) || zones.length>12 || !["frequency","pattern"].includes(mode) ||
+          !zones.every(zone=>Number.isInteger(zone)&&zone>=1&&zone<=9)) return null;
+      return readServes(zones.map(zone=>({zone,style:"demo"})),mode).forecast;
+    }
+  });
+})();
+
+;
+// game.js
+(() => {
+  "use strict";
+
+  if (!globalThis.PingSpin && typeof require === "function") require("./spin.js");
+  const Spin = globalThis.PingSpin;
+  // Live decisions are keys, not persistent data. Frames disappear with the
+  // point log. A practice fork cannot write the score or browser storage.
+  const practiceFrames=new WeakMap();
+  const forkKey=Symbol("practice");
+
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+  const mix = (a, b, fraction) => a + (b - a) * fraction;
+  const swingDuration = 520;
+  const contactTime = swingDuration * 0.4;
+  const profiles = Object.freeze({
+    player: Object.freeze({ forehand: 88, backhand: 72, topspin: 86, backspin: 71, overTable: 66, closeTable: 82 }),
+    cpu: Object.freeze({ forehand: 73, backhand: 86, topspin: 72, backspin: 85, overTable: 88, closeTable: 71 })
+  });
+  const characterRules = Object.freeze({ baseBudget: 420, cap: 465, gain: 3, min: 50, max: 95 });
+  const traits = Object.keys(profiles.player);
+  const starterRatings = Object.freeze(Object.fromEntries(traits.map(key => [key, 70])));
+  const legacyKey = "pingpong-singles:character:v1";
+  const buildKey = "pingpong-singles:character:v2";
+  const matchKey = legacyKey + ":matches";
+  const shardPrefix = matchKey + ":";
+  const budgetFor = completed => Math.min(characterRules.cap, characterRules.baseBudget + completed * characterRules.gain);
+  const ratingTotal = ratings => traits.reduce((sum, key) => sum + ratings[key], 0);
+  const validRating = value => Number.isInteger(value) && value >= characterRules.min && value <= characterRules.max;
+  const classics = globalThis.PingPlayers?.classics ?? {};
+  const isClassic = id => typeof id === "string" && Object.hasOwn(classics, id);
+
+  function validChoice(side, id) {
+    return (side === "player" || side === "cpu") &&
+      (id === "standard" || (side === "player" && id === "custom") || isClassic(id));
+  }
+
+  function competitor(side, id) {
+    const model = isClassic(id) ? classics[id] : null;
+    const name = model?.name ?? (id === "custom" ? "自建球员" : side === "cpu" ? "标准对手" : "标准球员");
+    return Object.freeze({ id, name, handedness: model?.handedness ?? "right" });
+  }
+
+  function playerRatings(builder) {
+    if (isClassic(builder.mode)) return classics[builder.mode].ratings;
+    return builder.mode === "custom" ? builder.ratings : profiles.player;
+  }
+
+  function browserStorage() {
+    // This practice copy never reads, migrates or updates the original saves.
+    try {
+      const db=globalThis.localStorage, keyPrefix="ninecourt.practice.";
+      if (!db) return null;
+      return {
+        getItem:key=>db.getItem(keyPrefix+key),
+        setItem:(key,value)=>db.setItem(keyPrefix+key,value),
+        removeItem:key=>db.removeItem(keyPrefix+key),
+        get length() { return db.length; },
+        key(i) { const k=db.key(i); return k?.startsWith(keyPrefix) ? k.slice(keyPrefix.length) : null; }
+      };
+    } catch { return null; }
+  }
+
+  function createCharacter(storage) {
+    let mode = "standard", cpuMode = "standard", ratings = starterRatings, completed = 0;
+    const writer = globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + Math.random().toString(36).slice(2);
+    const writerKey = shardPrefix + writer;
+
+    function count(raw) {
+      const n = Number(raw);
+      return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+    }
+
+    function indexed() {
+      return typeof storage.key === "function" && Number.isInteger(storage.length);
+    }
+
+    function loadProgress() {
+      // Full Web Storage uses one counter per writer so simultaneous matches never
+      // overwrite each other's rewards. Basic getItem/setItem adapters use a shared total.
+      let total = count(storage.getItem(matchKey));
+      if (indexed()) {
+        for (let i = 0; i < storage.length; i++) {
+          const key = storage.key(i);
+          if (key?.startsWith(shardPrefix)) total += count(storage.getItem(key));
+        }
+      }
+      completed = Math.max(completed, Math.min(Number.MAX_SAFE_INTEGER, total));
+    }
+
+    function refresh() {
+      if (!storage) return;
+      try {
+        loadProgress();
+        const current = storage.getItem(buildKey);
+        const raw = current ?? storage.getItem(legacyKey);
+        if (raw === null) return;
+        let data;
+        try { data = JSON.parse(raw); } catch { return; }
+        const legacy = current == null;
+        if (data?.version !== (legacy ? 1 : 2)) return;
+        mode = validChoice("player", data.mode) ? data.mode : "standard";
+        cpuMode = !legacy && validChoice("cpu", data.cpuMode) ? data.cpuMode : "standard";
+        ratings = traits.every(key => validRating(data.ratings?.[key])) && ratingTotal(data.ratings) <= budgetFor(completed)
+          ? Object.freeze(Object.fromEntries(traits.map(key => [key, data.ratings[key]]))) : starterRatings;
+        if (legacy) saveBuild();
+      } catch { storage = null; }
+    }
+
+    function saveBuild() {
+      if (!storage) return;
+      try { storage.setItem(buildKey, JSON.stringify({ version: 2, mode, cpuMode, ratings })); }
+      catch { storage = null; }
+    }
+
+    function award() {
+      refresh();
+      const previous = completed;
+      if (storage) {
+        try {
+          if (indexed()) storage.setItem(writerKey, String(count(storage.getItem(writerKey)) + 1));
+          else storage.setItem(matchKey, String(previous + 1));
+        } catch { storage = null; }
+      }
+      completed = Math.min(Number.MAX_SAFE_INTEGER, previous + 1);
+      return budgetFor(completed) - budgetFor(previous);
+    }
+
+    function edit(side, key, value) {
+      refresh();
+      if (side === "player") mode = key;
+      else if (side === "cpu") cpuMode = key;
+      else {
+        if (mode !== "custom" || !traits.includes(key) || !validRating(value) ||
+            ratingTotal(ratings) - ratings[key] + value > budgetFor(completed)) return false;
+        ratings = Object.freeze({ ...ratings, [key]: value });
+      }
+      saveBuild();
+      return true;
+    }
+
+    function snapshot(editable, lastAward) {
+      const budget = budgetFor(completed);
+      return Object.freeze({ ...characterRules, mode, cpuMode, ratings, budget, free: budget - ratingTotal(ratings),
+        completed, editable, saveStatus: storage ? "local" : "memory", lastAward });
+    }
+
+    refresh();
+    // Reading localStorage can succeed in a read-only or quota-limited browser.
+    // Probe with a private disposable key without writing over a valid saved build.
+    if (storage && typeof storage.removeItem === "function") {
+      try {
+        const probe = buildKey + ":probe:" + writer;
+        storage.setItem(probe, "1");
+        storage.removeItem(probe);
+      } catch { storage = null; }
+    }
+    return { snapshot, refresh, edit, award };
+  }
+  const planChoices = {
+    opening: ["short", "long"], receive: ["control", "attack"], third: ["attack", "control", "finish"],
+    rally: ["steady", "attack"], cadence: ["point", "serve", "fixed"]
+  };
+  const defaultPlan = Object.freeze({ opening: "short", receive: "control", third: "attack", rally: "steady", cadence: "point" });
+  // Outgoing pace, pressure and error margins are determined by the executed stroke.
+  const strokes = {
+    serveBack: { spin: "backspin", pace: 1.1, pressure: 0.04, risk: 0, finish: 0 },
+    serveTop:  { spin: "topspin", pace: 0.85, pressure: 0.13, risk: 0, finish: 0.05 },
+    serveFlat: { spin: "neutral", pace: 1.05, pressure: 0.055, risk: 0, finish: 0.008 },
+    push:      { spin: "backspin", pace: 1.12, pressure: 0.025, risk: 0.015, finish: 0 },
+    flick:     { spin: "topspin", pace: 0.86, pressure: 0.15, risk: 0.068, finish: 0.055 },
+    loop:      { spin: "topspin", pace: 0.84, pressure: 0.18, risk: 0.057, finish: 0.075 },
+    block:     { spin: "topspin", pace: 0.98, pressure: 0.045, risk: 0.012, finish: -0.01 },
+    counter:   { spin: "topspin", pace: 0.78, pressure: 0.21, risk: 0.075, finish: 0.08 },
+    reloop:    { spin: "topspin", pace: 0.81, pressure: 0.29, risk: 0.079, finish: 0.15 },
+    finish:    { spin: "topspin", pace: 0.68, pressure: 0.29, risk: 0.14, finish: 0.19 },
+    drive:     { spin: "topspin", pace: 0.94, pressure: 0.085, risk: 0.03, finish: 0.025 }
+  };
+
+  function naturalHand(side, handedness, u) {
+    const racketToRight = (side === "player") === (handedness === "right");
+    return (u >= 0.5) === racketToRight ? "forehand" : "backhand";
+  }
+
+  function skill(p, hand, shortBall, spin) {
+    const rotation = spin === "neutral" ? (p.topspin+p.backspin)/2 : p[spin];
+    return p[hand] * 0.4 + rotation * 0.33 + (shortBall ? p.overTable : p.closeTable) * 0.27;
+  }
+
+  function zoneAt(x, v) {
+    const near = v >= 0.5;
+    const row = clamp(Math.floor((v - (near ? 0.5 : 0)) * 6), 0, 2);
+    return { side: near ? "player" : "cpu", zone: row * 3 + clamp(Math.floor(x * 3), 0, 2) + 1 };
+  }
+
+  // All numbers below are tunable game parameters. Direct success is conditional
+  // on the shot landing. Gross point value must also include what happens next.
+  function evaluate({action, serve, spinSpec, band, lane, stretch, pressure, attackSkill,
+    defenseSkill, signature, read, shortBall, playerHits, restricted=0}) {
+    const impact=strokes[action];
+    const attack = ["flick","loop","counter","reloop","finish"].includes(action);
+    const deep=band===0, mid=band===1, shortTarget=band===2;
+    const margin=lane===1 ? .65 : 1;
+    const edge=(attackSkill-defenseSkill)*.003;
+    const strong=spinSpec?.power==="strong";
+    const side=Boolean(spinSpec?.side);
+    const spinThreat = (strong ? .039 : 0) + (side ? .009 : 0);
+    const counter=signature==="counter";
+    const reloop=action==="reloop";
+    const rush=reloop ? Math.max(0,pressure-.38) : 0;
+    const comfort=clamp((attackSkill-65)/30,0,1);
+    const attackPenalty = reloop ? .15*rush : 0;
+    // Taking the ball early deprives a displaced opponent of recovery time.
+    // Re-looping needs more space. A fast ball into a centred receiver can
+    // jam the crossover between their two sides.
+    const timing = action==="counter" ? clamp(1-Math.abs(pressure-.435)/.235,0,1) * clamp(stretch*2.4,0,1) : 0;
+    const windup = reloop ? clamp((.42-pressure)/.16,0,1) : 0;
+    const touch = action==="push" && shortTarget && shortBall;
+    const jam = !serve && lane===1 && (!shortTarget || touch) ? clamp(1-stretch/.18,0,1) : 0;
+    const angle = !serve && lane!==1 ? Math.max(0,pressure-.50) : 0;
+    // A middle lane only crowds the receiver when it actually meets their
+    // current position. Deep fast balls and short touch shots leave less room.
+    // The *next* hitter can avoid the angle penalty by playing down the centre.
+    const overlap=lane===1 ? clamp((.17-stretch)/.12,0,1) : 0;
+    const cramped=overlap*(shortTarget && shortBall ? (touch || spinSpec?.power==="none" ? .98 : .16) :
+      deep ? (action==="push" ? 0 : .95) : .48);
+    const angleCost=lane!==1 ? restricted*(attack ? .165 : .108) : 0;
+    const positional=(playerHits ? .10 : .09)+stretch*(playerHits ? .35 : .315)+(deep ? (serve ? .039 : .057) : 0);
+    const direct=clamp(positional+edge+impact.finish+(counter ? .035 : 0)-(serve ? .02 : 0)-read+
+      spinThreat-attackPenalty + timing*.092+windup*.037+jam*.054+(touch ? .012 : 0), .035, .64);
+    // Under pressure, keeping a short attack low costs clearance. The middle band
+    // has a safer trajectory and allows either side to regain balance earlier.
+    const soft = action==="block" || action==="push";
+    const rawNet=(impact.risk+pressure*(attack ? .24 : soft ? .07 : .115)+(counter ? .035 : 0)+
+      (80-attackSkill)*.002 + (shortTarget && attack ? .039+pressure*.05 : 0) +
+      (reloop ? .35*rush-.021*comfort : 0)-timing*.036-(touch ? .008 : 0)+angle*(.20+.55*angle)+angleCost);
+    const net = serve ? 0 : clamp(rawNet*margin*(mid ? .94-pressure*.16 : 1),.009,.40);
+    // The far edge has little margin for depth. Strong spin adds execution cost.
+    const out = serve ? clamp((deep ? .019 : .002)+(strong ? .026 : 0)+(side ? .005 : 0) +
+      (strong ? Math.max(0,80-attackSkill)*.001 : 0),0,.08)
+      : clamp((deep ? .005+Math.max(0,pressure-.26)*(attack ? .175 : .115) : 0) +
+        (reloop ? .008+rush*.15 : 0),0,.22);
+    const recovery = mid ? .50 : shortTarget && shortBall ? .39 : .32;
+    const sentPressure=clamp(stretch*1.15+edge+impact.pressure-read+spinThreat*1.45+
+      (deep ? .045 : shortTarget && shortBall ? .04 : 0)-attackPenalty+
+      timing*.05+jam*.14+(touch ? .032 : 0),0,1);
+    return {band, lane, net, out, direct, recovery, sentPressure, pressure, stretch, shortBall,
+      edge, read, spinThreat, timing, windup, jam, cramped, restricted, attackSkill, defenseSkill};
+  }
+
+  function nextServer(playerScore, cpuScore) {
+    const played = playerScore + cpuScore;
+    const turns = played < 20 ? Math.floor(played / 2) : played - 20;
+    return turns % 2 === 0 ? "player" : "cpu";
+  }
+
+  function initialState() {
+    return {
+      target: 5, phase: "ready", server: "player", paused: false,
+      playerScore: 0, cpuScore: 0, rally: 0, pointWinner: null,
+      playerX: 0.5, aiX: 0.5, ball: [0.5, 0.98], flight: null, stroke: null, lastStroke: null,
+      status: "选择落点，准备发球", lastReason: "", lastLanding: null, readHint: "",
+      profiles, plan: defaultPlan, canPlan: true, decision: null, exchangePhase: "serve", pointLog: [],
+      firstPlacements: { forehand: { played: 0, won: 0 }, middle: { played: 0, won: 0 }, backhand: { played: 0, won: 0 } },
+      serveAction: null, serveSpin:null, pinnedSpin:null, receivePosition: 0, events:[], currentSequence:[]
+    };
+  }
+
+  function create({ onChange = () => {}, onSound = () => {}, random = Math.random, storage = browserStorage(), trace = true, [forkKey]:fork = null } = {}) {
+    const character = createCharacter(storage);
+    const library = globalThis.PingPlaybook.create(storage);
+    const computer = globalThis.PingOpponent;
+    const tuning = computer.createSettings(storage);
+    let state = initialState();
+    let activeMode, lastAward = 0;
+    let segments = [];
+    let motion = null;
+    let swingElapsed = 0;
+    let afterShot = null;
+    let incomingPressure = 0;
+    let incoming = null;
+    let openExchange = false;
+    let opponent;
+    let targeted = false;
+    let serverChanged = false;
+    let pointTape=[];
+    if (trace) {
+      const source=random;
+      random=()=>{const n=source();pointTape.push(n);return n;};
+    }
+
+    function cpuPreset(id) {
+      if (!validChoice("cpu", id)) return null;
+      const original = isClassic(id) ? classics[id].ratings : profiles.cpu;
+      return { original, settings: tuning.get(id, original), rival: playerRatings(state.builder) };
+    }
+
+    function configureOpponent(options, id = state.builder.cpuMode) {
+      if (!state.builder.editable || !validChoice("cpu", id)) return false;
+      const { original } = cpuPreset(id);
+      if (!tuning.save(id, original, options)) return false;
+      character.edit("cpu", id);
+      syncCharacter();
+      notify();
+      return true;
+    }
+
+    function syncCharacter() {
+      const editable = !state.paused && (state.phase === "ready" || state.phase === "over");
+      state.builder = character.snapshot(editable, lastAward);
+      if (state.phase === "ready" || state.phase === "over") {
+        state.playbook = library.get(state.builder.mode);
+        const { settings, original } = cpuPreset(state.builder.cpuMode);
+        state.cpuSettings = settings;
+        state.cpuAdjusted = traits.some(key => settings.ratings[key] !== original[key]);
+        state.tuningSaved = tuning.persistent && state.builder.saveStatus === "local";
+      }
+      if (state.phase === "ready") {
+        const { mode, cpuMode } = state.builder;
+        if (state.competitors?.player.id !== mode) {
+          const preset = isClassic(mode) ? classics[mode].plan : defaultPlan;
+          state.plan = Object.freeze({ ...preset, cadence: state.plan.cadence });
+          state.serveAction = null;
+          state.serveSpin = null;
+          state.pinnedSpin = null;
+        }
+        activeMode = mode;
+        state.competitors = Object.freeze({ player: competitor("player", mode), cpu: competitor("cpu", cpuMode) });
+        state.profiles = Object.freeze({
+          player: playerRatings(state.builder),
+          cpu: state.cpuSettings.ratings
+        });
+        state.matchSettings = state.cpuSettings;
+        state.matchAdjusted = state.cpuAdjusted;
+        opponent = computer.createMatch(state.matchSettings, state.profiles.player, classics[cpuMode]?.plan);
+        state.scouting = opponent.snapshot();
+        state.advice = computer.assess(state.profiles.player, state.profiles.cpu, classics[mode]?.plan);
+      }
+    }
+
+    function editCharacter(side, key, value) {
+      if (!state.builder.editable) return false;
+      const valid = character.edit(side, key, value);
+      syncCharacter();
+      notify();
+      return valid;
+    }
+
+    function setCompetitor(side, id) {
+      return validChoice(side, id) && editCharacter(side, id);
+    }
+
+    if (!fork) syncCharacter();
+    else {
+      // Restore only things with an effect inside one point. Starting with 0–0
+      // isolates this experiment from end-of-game rewards and match history.
+      Object.assign(state,fork.view);
+      state.ball=fork.view.ball.slice();
+      state.pointLog=fork.view.pointLog.slice();
+      activeMode=state.competitors.player.id;
+      opponent=computer.createMatch(state.matchSettings,state.profiles.player,
+        classics[state.competitors.cpu.id]?.plan,fork.other);
+      state.scouting=opponent.snapshot();
+      incoming=fork.incoming;
+      incomingPressure=fork.pressure;
+      openExchange=fork.open;
+      state.builder=character.snapshot(false,0);
+      if (state.phase==="player") state.decision=resolveStroke("player",state.rally+1);
+    }
+
+    function planningWindow() {
+      return state.phase === "ready" || (state.phase === "between" &&
+        (state.plan.cadence === "point" || (state.plan.cadence === "serve" && serverChanged)));
+    }
+
+    function setPlan(patch) {
+      if (state.paused || !state.canPlan || !patch || typeof patch !== "object" || Array.isArray(patch)) return false;
+      const entries = Object.entries(patch);
+      if (!entries.every(([key, value]) => Object.hasOwn(planChoices, key) && planChoices[key].includes(value))) return false;
+      if (entries.some(([key, value]) => state.plan[key] !== value)) {
+        if (patch.opening && patch.opening !== state.plan.opening) {
+          state.serveAction = state.serveSpin = state.pinnedSpin = null;
+        }
+        state.plan = Object.freeze({ ...state.plan, ...patch });
+        state.canPlan = planningWindow();
+        notify();
+      }
+      return true;
+    }
+
+    function setFallbacks(patch) {
+      if (state.paused || !state.canPlan || !library.setRules(activeMode, patch)) return false;
+      state.playbook = library.get(activeMode);
+      notify();
+      return true;
+    }
+
+    function setFallback(context, action) {
+      return typeof context === "string" && setFallbacks({ [context]: action });
+    }
+
+    function notify() {
+      onChange(state);
+    }
+
+    function finishPoint(winner, reason) {
+      const guard = state.server === "player" ? Math.sign(state.scouting.offset) : state.receivePosition;
+      // Count a point once, by the first actual human landing (serve or receive).
+      // The opponent's handedness determines the corner, even if they pivot later.
+      const first = state.pointLog.find(shot => shot.side === "player");
+      if (first?.zone) {
+        const lane = (first.zone - 1) % 3;
+        const region = lane === 1 ? "middle" : naturalHand("cpu", state.competitors.cpu.handedness, lane / 2);
+        const totals = state.firstPlacements[region];
+        totals.played++;
+        if (winner === "player") totals.won++;
+      }
+      library.record(activeMode, {
+        playerId: activeMode, cpuId: state.competitors.cpu.id, server: state.server,
+        guard,
+        winner, shots: state.pointLog.map(shot => ({ ...shot }))
+      });
+      state.playbook = library.get(activeMode);
+      state.decision = null;
+      state[winner === "player" ? "playerScore" : "cpuScore"] += 1;
+      if (trace) {
+        state.events.push({
+          index:state.playerScore+state.cpuScore, score:[state.playerScore,state.cpuScore], server:state.server,
+          winner,reason,guard,forecast:state.server==="player" ? state.scouting.forecast : null,
+          memory:state.scouting.playerServes, tempo:state.scouting.tempo, wing:state.scouting.wing,
+          plan:state.plan,pinnedSpin:state.pinnedSpin,shots:state.currentSequence
+        });
+      }
+      state.pointWinner = winner;
+      const leadingScore = Math.max(state.playerScore, state.cpuScore);
+      const margin = Math.abs(state.playerScore - state.cpuScore);
+      const over = leadingScore >= 11 && margin >= 2;
+      opponent.finishPoint(winner, state.rally, state.pointLog[0], targeted, over, guard);
+      state.scouting = opponent.snapshot();
+      state.phase = over ? "over" : "between";
+      if (over) {
+        if (activeMode === "custom") lastAward = character.award();
+        else character.refresh();
+        syncCharacter();
+      }
+      state.status = over
+        ? (winner === "player" ? "比赛结束，你赢了！" : "比赛结束，电脑获胜")
+        : reason;
+      state.lastReason = reason;
+      const upcoming = nextServer(state.playerScore, state.cpuScore);
+      serverChanged = state.server !== upcoming;
+      state.server = upcoming;
+      state.receivePosition = 0;
+      state.serveAction = null;
+      state.serveSpin = null;
+      if (!over) {
+        state.aiX = 0.5 + (upcoming === "player" ? state.scouting.offset : 0);
+        state.playerX = 0.5;
+        state.ball = [0.5, upcoming === "player" ? 0.98 : 0.02];
+      }
+      state.canPlan = planningWindow();
+      state.readHint = "";
+      if (!over && upcoming === "player" && state.scouting.offset) {
+        const side = state.scouting.offset < 0 ? "左" : "右";
+        state.readHint = (state.scouting.forecast.conditional ? "电脑在看先后顺序" : "最近 " + state.scouting.playerServes.length + " 次发球") +
+          " · 电脑偏" + side + "准备。";
+      }
+      onSound(over ? "match" : "point");
+      notify();
+    }
+
+    // Each segment starts and ends at a contact. Serves include a bounce on both halves.
+    function startSegment() {
+      const segment = segments.shift();
+      motion = {
+        ...segment,
+        elapsed: 0,
+        initialAI: state.aiX,
+        initialPlayer: state.playerX
+      };
+      state.flight = {
+        from: [...state.ball], to: segment.to, progress: 0, kind: segment.kind, curve:segment.curve || 0
+      };
+    }
+
+    function launch(path, status, stroke, done) {
+      state.phase = "cpu";
+      state.canPlan = false;
+      state.status = status;
+      segments = path;
+      afterShot = done;
+      swingElapsed = 0;
+      const [contactX, contactV] = state.ball;
+      state.stroke = {
+        ...stroke, progress: 0, contactX, contactV
+      };
+      notify();
+    }
+
+    function resolveStroke(side, number, manual = null) {
+      const playerHits = side === "player";
+      let intent;
+      if (playerHits) {
+        if (number === 1) intent = state.plan.opening;
+        else if (!openExchange && number === 2) intent = state.plan.receive;
+        else if (!openExchange && number === 3 && !incoming?.attacking) intent = state.plan.third;
+        else intent = state.plan.rally;
+      } else {
+        const hand = naturalHand("cpu", state.competitors.cpu.handedness, state.aiX);
+        intent = opponent.intent({ number, incoming, pressure: incomingPressure, hand, random });
+      }
+      const resolved = globalThis.PingExchange.resolve({
+        number, incoming, intent, exchange: openExchange, fallback: playerHits ? state.playbook.rules : {}, manual
+      });
+      if (number !== 1) {
+        if (!playerHits && resolved.context === "attacked" && resolved.action === "counter" &&
+            resolved.options.includes("reloop") && incomingPressure < 0.32 && state.profiles.cpu.topspin >= 78) {
+          resolved.action="reloop"; resolved.label=globalThis.PingExchange.labels.reloop;
+          resolved.reason="电脑来得及引拍，选择反拉。";
+        }
+        return Object.freeze({ side,number,...resolved,pressure:incomingPressure,restricted:incoming?.cramped||0,
+          fromShort:Boolean(incoming?.short),fromSpin:incoming?.spinId || incoming?.spin });
+      }
+      const plannedSpin = Spin.get(state.pinnedSpin) || Spin.base(resolved.planned);
+      const pick = playerHits ? Spin.get(state.serveSpin) || (manual ? Spin.base(resolved.action) : plannedSpin)
+        : Spin.pick(state.matchSettings.servePool,resolved.planned,random);
+      return Object.freeze({side, number,...resolved,action:pick.action, spinId:pick.id,
+        label:"发"+pick.label+"球", style:pick.spin==="backspin"?"short":pick.spin==="topspin"?"long":"flat",
+        planned:playerHits?plannedSpin.action:resolved.planned,manual:playerHits && pick.id!==plannedSpin.id});
+    }
+
+    function playerTurn() {
+      if (state.phase === "player") return state.decision;
+      if ((state.phase === "ready" || state.phase === "between") && state.server === "player") {
+        return resolveStroke("player", 1, state.serveAction);
+      }
+      return null;
+    }
+
+    function chooseShot(action) {
+      const turn = playerTurn();
+      if (state.paused || !turn || !turn.options.includes(action)) return false;
+      if (turn.number === 1) {
+        state.serveAction = action;
+        state.serveSpin = Spin.base(action).id;
+      } else {
+        state.decision = resolveStroke("player", turn.number, action);
+        state.exchangePhase = state.decision.phase;
+        state.status = receiveStatus();
+      }
+      notify();
+      return true;
+    }
+
+    function setServeSpin(id) {
+      const pick=Spin.get(id);
+      if (!pick || state.paused || playerTurn()?.number!==1) return false;
+      state.serveAction=pick.action;
+      state.serveSpin=pick.id;
+      notify();
+      return true;
+    }
+
+    function pinServeSpin(id) {
+      if (!state.canPlan || state.paused || (id!==null && !Spin.get(id))) return false;
+      state.pinnedSpin=id;
+      state.serveAction=state.serveSpin=null;
+      notify();
+      return true;
+    }
+
+    function receiveStatus() {
+      const length = incoming.short ? "台内" : "出台";
+      const spin = Spin.get(incoming.spinId)?.label || (incoming.spin === "backspin" ? "下旋" : "上旋");
+      return length + spin + " · 准备" + state.decision.label;
+    }
+
+    function setReceivePosition(position) {
+      if (state.phase !== "between" || state.server !== "cpu" || state.paused ||
+        ![-1, 0, 1].includes(position)) return false;
+      state.receivePosition = position;
+      state.playerX = 0.5 + position * 0.125;
+      notify();
+      return true;
+    }
+
+    function playStroke(hitter, serve) {
+      const playerHits = hitter === "player";
+      const receiver = playerHits ? "cpu" : "player";
+      const actor = playerHits ? "你" : "电脑";
+      const number = state.rally + 1;
+      const decision = state.decision?.side === hitter && state.decision.number === number
+        ? state.decision : resolveStroke(hitter, number, playerHits && serve ? state.serveAction : null);
+      const offset=pointTape.length;
+      state.decision = decision;
+      state.exchangePhase = decision.phase;
+      const { action, style } = decision;
+      const impact = strokes[action];
+      const attack = style === "attack";
+      const spinSpec = serve ? Spin.get(decision.spinId) : null;
+      const spin = spinSpec?.spin || impact.spin;
+      const lateral = serve ? Spin.turn(spinSpec, playerHits) : 0;
+      const control = spin === "backspin";
+      const col = (state.target - 1) % 3;
+      const row = Math.floor((state.target - 1) / 3);
+      const read = playerHits && serve ? opponent.readBonus(spinSpec.id, col) : 0;
+      const senderX = playerHits ? state.playerX : state.aiX;
+      const receiverX = playerHits ? state.aiX : state.playerX;
+      // The chosen sector is authoritative. Style adjusts length within that sector.
+      const [x, depth] = playerHits ? [
+        (col + 0.5) / 3 + (random() - 0.5) * 0.055,
+        (row + 0.5) / 6 + (control ? 0.034 : attack ? -0.034 : 0) + (random() - 0.5) * 0.023
+      ] : opponent.placement(style, state.playerX, state.competitors.player.handedness, serve, random,
+        senderX, incomingPressure, incoming?.cramped||0);
+      const band = playerHits ? row : clamp(Math.floor((1-depth)*6),0,2);
+      const lane = clamp(Math.floor(x*3),0,2);
+      const stretch = Math.abs(clamp(x+lateral,.04,.96) - receiverX);
+      const bounce = serve ? Spin.secondBounce(spinSpec,depth,playerHits) : null;
+      const shortBall = serve ? bounce.short : Math.abs(depth - 0.5) < 1 / 6;
+      const model = state.competitors[hitter];
+      const stroke = { ...decision, serve, handedness: model.handedness,
+        hand: naturalHand(hitter, model.handedness, senderX), signature: null };
+      const specialty = isClassic(model.id) ? classics[model.id].signature : null;
+      if (stroke.hand === "backhand" && attack && action !== "flick") {
+        if (specialty === "pivot" && !incoming?.short && Math.abs(senderX - 0.5) <= 0.37 && incomingPressure < 0.78) {
+          stroke.hand = "forehand";
+          stroke.signature = "pivot";
+        } else if (specialty === "counter" && action !== "finish" && (incoming?.attacking || !incoming?.short) && incomingPressure < 0.85) {
+          stroke.signature = "counter";
+        }
+      }
+      const attackSkill = skill(state.profiles[hitter], stroke.hand, serve ? shortBall : incoming?.short, spin);
+      const defenseHand = naturalHand(receiver, state.competitors[receiver].handedness, x);
+      const defenseSkill = skill(state.profiles[receiver], defenseHand, shortBall, spin);
+      const counter = stroke.signature === "counter";
+      const metrics=evaluate({action,serve,spinSpec,band,lane,stretch,pressure:incomingPressure,attackSkill,
+        defenseSkill,signature:stroke.signature,read,shortBall,playerHits,restricted:incoming?.cramped||0});
+      const hitRoll = random();
+      // Keep the original number of random draws. For serves the same uniform
+      // variate partitions ace / fault / return into disjoint intervals.
+      const missed = hitRoll < metrics.direct * (serve ? 1-metrics.out : 1);
+      const errorRoll = serve ? 0 : random();
+      const netError = !serve && errorRoll < metrics.net;
+      const outError = serve ? !missed && hitRoll < metrics.direct*(1-metrics.out)+metrics.out
+        : !netError && errorRoll < metrics.net + metrics.out;
+      stroke.metrics=metrics;
+      stroke.projected=bounce?.projection ?? null;
+      stroke.fault=netError ? "net" : outError ? "out" : null;
+      stroke.target=playerHits ? state.target : zoneAt(x,depth).zone;
+      if (trace && playerHits) {
+        const {target,server,rally,profiles,competitors,matchSettings,plan,pinnedSpin,playerX,aiX}=state;
+        practiceFrames.set(metrics,{
+          view:{phase:serve?"ready":"player", target,server,rally,profiles,competitors,matchSettings,plan,
+            pinnedSpin,playerX,aiX,playbook:{rules:{...state.playbook.rules}},pointLog:state.pointLog.slice(),ball:state.ball.slice()},
+          other:opponent.saveForPractice(),incoming,pressure:incomingPressure,open:openExchange,
+          tape:pointTape,offset,options:decision.options.slice()
+        });
+      }
+      const hand = stroke.hand === "forehand" ? "正手" : "反手";
+      const label = actor + (stroke.signature === "pivot" ? "侧身正手" + decision.label :
+        counter && action!=="reloop" ? "反手快撕" : hand + decision.label);
+      const path = [];
+      const positionAt = (receiver, sender) =>
+        playerHits ? { ai: receiver, player: sender } : { ai: sender, player: receiver };
+      if (serve) {
+        path.push({
+          to: [mix(senderX, x, 0.3), playerHits ? (shortBall ? 0.64 : 0.82) : (shortBall ? 0.36 : 0.18)],
+          duration: 290, kind: "serve-first", bounce: true,
+          ...positionAt(receiverX, senderX)
+        });
+      }
+      if (outError) {
+        path.push({to:[clamp(x+lateral,0,1),playerHits?-.055:1.055], kind:"long-miss",duration:620,
+          curve:-lateral*.4,...positionAt(mix(receiverX,x,.52),senderX)});
+        launch(path,label,stroke,()=>finishPoint(receiver,label+"出界"+(playerHits?"，电脑得分":"，你得分")));
+        return;
+      }
+      if (netError) {
+        path.push({
+          to: [mix(senderX, x, 0.64), playerHits ? 0.515 : 0.485], kind: "miss", duration: 465,
+          ...positionAt(mix(receiverX, x, 0.35), senderX)
+        });
+        const cause = action === "finish" ? "冲杀触网" : attack ? "抢攻触网" : "回球触网";
+        launch(path, label, stroke, () => finishPoint(receiver, actor + hand + cause + (playerHits ? "，电脑得分" : "，你得分")));
+        return;
+      }
+
+      // Both paddles drift back toward the middle after striking. A stretched
+      // receiver arrives late and leaves more of the opposite corner exposed.
+      const landing = [x, depth];
+      const contactX = clamp(x + (x - senderX) * 0.11 + lateral, 0.04, 0.96);
+      const reach = missed ? 0.56 : 1;
+      // Stepping around the backhand to pivot delays recovery toward the open forehand side.
+      const guard = stroke.signature === "pivot" ? clamp(senderX + (senderX < 0.5 ? -0.07 : 0.07), 0.04, 0.96)
+                                                 : mix(senderX, 0.5, metrics.recovery);
+      path.push({
+        to: landing, duration: (serve ? 515 : 575) * (counter ? 0.69 : impact.pace), kind: serve ? "serve" : "rally",
+        bounce: true, opponentBounce: true,curve:-lateral*.52, ...positionAt(mix(receiverX, contactX, reach * 0.66), guard)
+      });
+      path.push({
+        to: [contactX, serve && shortBall ? mix(depth,bounce.projection,.76) : playerHits ? .015 : .985],
+        duration: 170 + (playerHits ? depth : 1 - depth) * 370,
+        kind: "rebound", ...positionAt(mix(receiverX, contactX, reach), guard)
+      });
+
+      const targetName = playerHits ? state.target : zoneAt(x, depth).zone;
+      const status = label + " · " + targetName + " 区";
+      launch(path, status, stroke, () => {
+        if (missed) {
+          if (serve) {
+            const lane = ["左侧", "中路", "右侧"][Math.floor(x * 3)];
+            const length = shortBall ? "台内" : (playerHits ? depth < 1/6 : depth >= 5/6) ? "底线" : "出台";
+            finishPoint(hitter, actor + "发球直接得分 · " + lane + length);
+            return;
+          }
+          const cause = stretch > 0.43 ? "打向空当" : shortBall ? "落在近网" : "压住" + targetName + "区";
+          finishPoint(hitter, label + "，" + cause + (playerHits ? "，你得分" : "，电脑得分"));
+        } else {
+          incomingPressure = metrics.sentPressure;
+          incoming = { spin, spinId:spinSpec?.id, short: shortBall, pressure: incomingPressure, cramped:metrics.cramped,
+            attacking: attack || (action === "drive" && stretch > 0.38), action };
+          state.decision = resolveStroke(receiver, state.rally + 1);
+          state.exchangePhase = state.decision.phase;
+          if (playerHits) playStroke("cpu", false);
+          else {
+            state.phase = "player";
+            state.status = receiveStatus();
+            notify();
+          }
+        }
+      });
+    }
+
+    function act() {
+      if (state.paused) return;
+      if (state.phase === "ready" || state.phase === "between") {
+        if (state.phase === "ready") state.builder = character.snapshot(false, 0);
+        state.rally = 0;
+        targeted = false;
+        state.pointWinner = null;
+        state.lastLanding = null;
+        state.readHint = "";
+        state.aiX = 0.5 + (state.server === "player" ? state.scouting.offset : 0);
+        state.playerX = 0.5 + state.receivePosition * 0.125;
+        incomingPressure = 0;
+        incoming = null;
+        openExchange = false;
+        state.pointLog = [];
+        state.currentSequence = [];
+        pointTape=[];
+        state.lastStroke = null;
+        state.decision = null;
+        state.exchangePhase = "serve";
+        state.ball = [0.5, state.server === "player" ? 0.98 : 0.02];
+        playStroke(state.server, true);
+      } else if (state.phase === "player") {
+        playStroke("player", false);
+      }
+    }
+
+    function advance(ms) {
+      if (!Number.isFinite(ms) || ms <= 0 || state.paused) return;
+      let remaining = ms;
+      while ((motion || state.stroke) && remaining > 0 && !state.paused) {
+        if (!motion) {
+          const step = Math.min(remaining, contactTime - swingElapsed);
+          remaining -= step;
+          swingElapsed += step;
+          state.stroke.progress = swingElapsed / swingDuration;
+          if (swingElapsed < contactTime) break;
+          state.lastStroke = Object.freeze({ ...state.stroke });
+          state.rally += 1;
+          if (state.stroke.phase === "rally") openExchange = true;
+          if (state.pointLog.length < 12) {
+            const { number, side, context, action } = state.lastStroke;
+            const entry = { number, side, context, action, zone: null };
+            if (state.lastStroke.spinId) entry.spinId=state.lastStroke.spinId;
+            state.pointLog.push(entry);
+          }
+          if (trace) {
+            const x=state.lastStroke;
+            state.currentSequence.push({number:x.number,side:x.side,context:x.context,action:x.action,
+              spinId:x.spinId||null,planned:x.planned,manual:x.manual,usedFallback:x.usedFallback,
+              target:x.target, zone:null, fault:x.fault, metrics:x.metrics, projected:x.projected, hand:x.hand});
+          }
+          startSegment();
+          onSound("hit");
+          notify();
+          continue;
+        }
+        const step = Math.min(remaining, motion.duration - motion.elapsed);
+        remaining -= step;
+        if (state.stroke) {
+          swingElapsed += step;
+          if (swingElapsed >= swingDuration) state.stroke = null;
+          else state.stroke.progress = swingElapsed / swingDuration;
+        }
+        motion.elapsed += step;
+        const p = motion.elapsed / motion.duration;
+        const eased = p * (2 - p);
+        state.flight.progress = p;
+        state.aiX = mix(motion.initialAI, motion.ai, eased);
+        state.playerX = mix(motion.initialPlayer, motion.player, eased);
+        if (p < 1) break;
+        state.ball = motion.to;
+        if (motion.bounce) {
+          state.lastLanding = zoneAt(...motion.to);
+          if (motion.opponentBounce && state.lastStroke.side === "cpu" && (state.lastLanding.zone - 1) % 3 !== 1) {
+            const hand = naturalHand("player", state.competitors.player.handedness, motion.to[0]);
+            if (hand === state.scouting.wing) targeted = true;
+          }
+          if (motion.opponentBounce && state.rally <= state.pointLog.length) {
+            state.pointLog[state.rally - 1].zone = state.lastLanding.zone;
+          }
+          if (trace && motion.opponentBounce) state.currentSequence[state.rally-1].zone=state.lastLanding.zone;
+          onSound("bounce");
+          notify();
+        }
+        state.flight = null;
+        motion = null;
+        if (segments.length) {
+          startSegment();
+        } else {
+          const done = afterShot;
+          afterShot = null;
+          done();
+        }
+      }
+    }
+
+    function reset() {
+      motion = null;
+      swingElapsed = 0;
+      afterShot = null;
+      segments = [];
+      incomingPressure = 0;
+      incoming = null;
+      openExchange = false;
+      serverChanged = false;
+      lastAward = 0;
+      character.refresh();
+      const cadence = state.plan.cadence;
+      state = initialState();
+      state.plan = Object.freeze({ ...defaultPlan, cadence });
+      syncCharacter();
+      notify();
+    }
+
+    return {
+      getState: () => state, act, advance, reset, setPlan, setFallback, setFallbacks, setCompetitor,
+      cpuPreset, configureOpponent, playerTurn, chooseShot, setReceivePosition, setServeSpin, pinServeSpin,
+      setCharacterMode(mode) {
+        return setCompetitor("player", mode);
+      },
+      setRating(key, value) {
+        return editCharacter(null, key, value);
+      },
+      setTarget(n) {
+        if (!Number.isInteger(n) || n < 1 || n > 9 || state.target === n ||
+            state.paused || state.phase === "over") return;
+        state.target = n;
+        notify();
+      },
+      setPaused(value) {
+        if (state.phase === "over" || state.paused === Boolean(value)) return;
+        state.paused = Boolean(value);
+        syncCharacter();
+        notify();
+      }
+    };
+  }
+
+  // A replay starts immediately before the chosen contact. Subsequent decisions
+  // use the plan and legal overrides, not the recorded opponent's response.
+  function tryPoint(shot,{random, target=shot.target, action=shot.action, spinId=shot.spinId, follow="center",
+    recorded=null}={}) {
+    const frame=practiceFrames.get(shot.metrics);
+    if (!frame || !Number.isInteger(target) || target<1 || target>9) throw Error("无可用的击球快照");
+    if (recorded) {
+      let i=frame.offset;
+      random=()=>{if (i>=frame.tape.length) throw Error("回放随机序列不足");return frame.tape[i++];};
+    }
+    if (typeof random!=="function") throw Error("请提供模拟随机源");
+    const branch=create({[forkKey]:frame, storage:null,trace:false,random});
+    const s=branch.getState();
+    branch.setTarget(target);
+    const ok=shot.number===1 ? branch.setServeSpin(spinId) : branch.chooseShot(action);
+    if (!ok) throw Error("这板不能使用所选打法");
+    branch.act();
+    const first=s.stroke;
+    let steps=0;
+    while (s.phase!=="between" && s.phase!=="over") {
+      if (++steps>800) throw Error("模拟回合过长");
+      if (s.phase==="player") {
+        if (recorded) {
+          const played=recorded[s.rally];
+          if (!played || played.side!=="player" || !branch.chooseShot(played.action)) throw Error("回放决策不一致");
+          branch.setTarget(played.target);
+        } else {
+          const wide=s.aiX>.5?1:3;
+          branch.setTarget(follow==="vacant" ? wide : follow==="midWide" ? wide+3 : 5);
+        }
+        branch.act();
+      } else branch.advance(100000);
+    }
+    const won=s.pointWinner==="player";
+    return {won, direct:won && s.rally===shot.number, fault:first.fault, rally:s.rally,
+      reply:s.pointLog[shot.number]?.action || null, final:s.lastReason, metrics:first.metrics};
+  }
+
+  function alternatives(shot) {
+    return practiceFrames.get(shot?.metrics)?.options.slice() || [];
+  }
+  globalThis.PingGame = { create, evaluate, tryPoint, alternatives };
+})();
+
+;
+// paired.js
+(() => {
+  "use strict";
+  function generator(a) {
+    return () => {
+      a=(a+0x6d2b79f5)|0;
+      let t=Math.imul(a^(a>>>15),1|a);
+      t=(t+Math.imul(t^(t>>>7),61|t))^t;
+      return ((t^(t>>>14))>>>0)/4294967296;
+    };
+  }
+  function seedFor(seed,index) {
+    return (Math.imul(seed,0x9e3779b1)+Math.imul(index,0x85ebca77))|0;
+  }
+  function accum() {return {won:0,direct:0,net:0,out:0,replies:{},rally:0};}
+  function count(acc,item) {
+    if (item.won) acc.won++;
+    if(item.direct)acc.direct++;
+    if(item.fault)acc[item.fault]++;
+    if(item.reply) acc.replies[item.reply]=(acc.replies[item.reply]||0)+1;
+    acc.rally+=item.rally;
+  }
+  // Compare the exact same live player decision and hold the future policy fixed.
+  // Every row is an independent reroll of a point. No synthetic games or rewards.
+  function batch(shot,alt,{follow="center",seed=6173}={}) {
+    const a=accum(),b=accum();
+    let leftOnly=0,rightOnly=0,n=0;
+    function take(k) {
+      if(!Number.isSafeInteger(k)||k<0||k>50000) throw Error("无效模拟次数");
+      for(let i=0;i<k;i++,n++) {
+        const paired=seedFor(seed,n);
+        const left=PingGame.tryPoint(shot,{random:generator(paired),follow});
+        const right=PingGame.tryPoint(shot,{...alt,random:generator(paired),follow});
+        count(a,left);count(b,right);
+        if(left.won && !right.won) leftOnly++;
+        if(right.won && !left.won) rightOnly++;
+      }
+    }
+    function snapshot() {
+      const d=n?(rightOnly-leftOnly)/n:0;
+      const se=n>1?Math.sqrt(Math.max(0,(leftOnly+rightOnly-n*d*d)/(n*(n-1)))):null;
+      const ci=leftOnly+rightOnly>=20 && se!==null ?
+        [Math.max(-1,d-1.96*se),Math.min(1,d+1.96*se)] : null;
+      return {n,seed,follow,a:{...a,replies:{...a.replies}},b:{...b,replies:{...b.replies}},leftOnly,rightOnly,d,ci};
+    }
+    return {take,snapshot};
+  }
+
+  globalThis.PingPaired = Object.freeze({batch,generator,seedFor});
+})();
+
+;
+(() => {
+'use strict';
+const {generator,seedFor}=PingPaired;
+function insist(v,why){if(!v)throw Error(why)}
+function start({key,mode='pattern',review=0,memory=6,tempo='auto',side='weak-top',follow=5}){
+  let stream=generator(key);
+  const game=PingGame.create({storage:null,random:()=>stream()});
+  const s=game.getState();
+  insist(game.configureOpponent({...game.cpuPreset('standard').settings,readMode:mode,review,memory,start:tempo}),"对手设置");
+  function step(zone,seed,spin=side){
+    insist(s.phase==='ready'||s.phase==='between','尚未到分间');
+    stream=generator(seed);
+    const isMine=s.server==='player';
+    if(isMine){insist(game.setServeSpin(spin),'发球设置');game.setTarget(zone)}
+    else game.setTarget(follow);
+    game.act();
+    let guard=0;
+    while(!['between','over'].includes(s.phase)){
+      insist(++guard<=1000,'回合超时');
+      if(s.phase==='player'){ game.setTarget(follow);game.act() }
+      else game.advance(100000);
+    }
+    return s.events.at(-1);
+  }
+  function prepare(hist){
+    let serve=0;
+    for(let i=0;i<12;i++){
+      if(s.phase==='over') return false;
+      const ev=step(s.server==='player'?Number(hist[serve++]):null,seedFor(key,i));
+      if(ev.server==='player'&&!ev.shots[0].zone)return false;
+    }
+    return s.playerScore===6&&s.cpuScore===6&&s.server==='player'&&s.phase==='between';
+  }
+  return {game,s,step,prepare};
+}
+globalThis.TableLoop={start};
+})();
+
+
+;
+(() => {
+'use strict';
+const {generator,seedFor}=PingPaired;
+const check=(v,t)=>{if(!v)throw Error(t)};
+function incoming({position=0,serveSeed=9,plan='attack'}={}){
+ let stream=generator(14);
+ const game=PingGame.create({storage:null,random:()=>stream()});
+ const s=game.getState();
+ check(game.configureOpponent({...game.cpuPreset('standard').settings,servePool:'weak-top',review:0,readMode:'pattern'}),'对手设置');
+ function advance(){
+  let n=0;
+  do{
+   if(s.phase==='player'){game.setTarget(5);game.act()}
+   game.advance(100000);
+   check(++n<1000,'过长');
+  }while(!['between','over'].includes(s.phase));
+ }
+ for(let i=0;i<2;i++){
+   stream=generator(seedFor(14,i));game.setTarget(i===0?1:3);
+   check(game.setServeSpin('weak-top'),'发球');game.act();advance();
+ }
+ check(game.setPlan({receive:plan}),'改变接发意图');
+ check(s.server==='cpu','发球权');check(game.setReceivePosition(position),'接发位');
+ stream=generator(serveSeed);game.act();game.advance(100000);
+ const decision=game.playerTurn(),shot=s.currentSequence[0];
+ function hit(action,target,seed){
+   if(s.phase!=='player'||s.decision?.number!==2||!game.chooseShot(action))return false;
+   game.setTarget(target);stream=generator(seed);game.act();return s.stroke;
+ }
+ function finish(action,target,seed){
+   const played=hit(action,target,seed);if(!played)return false;
+   advance();return s.events.at(-1);
+ }
+ return {s,game,decision,shot,hit,finish};
+}
+function prepare(opts={}){
+ const live=incoming(opts),copy=incoming(opts);
+ check(live.decision?.context==='longTop','不是上旋长球');
+ const {action:fallback,options}=live.decision;
+ const target=opts.target??3;
+ check(JSON.stringify(copy.decision)===JSON.stringify(live.decision),'复制局面');
+ const reference=copy.hit(fallback,target,912563);
+ check(reference&&JSON.stringify(PingGame.alternatives(reference))===JSON.stringify(options),'复制候选');
+ const streamBase=opts.sample??20743;
+ const stats=options.map(action=>({action,won:0,net:0,out:0,instant:0}));
+ let count=0;
+ function take(n){
+  for(let i=0;i<n;i++,count++){
+   const common=seedFor(streamBase,count);
+   for(const row of stats){
+    const r=PingGame.tryPoint(reference,{random:generator(common),action:row.action,target,follow:'center'});
+    row.won+=+r.won;row.instant+=+r.direct;row.net+=+(r.fault==='net');row.out+=+(r.fault==='out');
+   }
+  }
+ }
+ function pick(){
+  const base=stats.find(q=>q.action===fallback);
+  const best=stats.reduce((p,q)=>q.won>p.won?q:p,base);
+  const gap=count?(best.won-base.won)/count:0;
+  const revised=count>=2048&&gap>=.02;
+  return {fallback,action:revised?best.action:fallback,best:best.action,gap,revised,count};
+ }
+ function execute(seed){
+  const o=pick();
+  if(live.s.phase!=='player'||live.s.decision?.number!==2||!live.game.playerTurn().options.includes(o.action))return false;
+  return live.finish(o.action,target,seed);
+ }
+ return {live,take,pick,execute,stats,options,target};
+}
+globalThis.PrepTest={incoming,prepare};
+})();
+
+</script>
+<script>(() => {
+"use strict";
+const $=id=>document.getElementById(id);
+const paths=['131313','111333'], names=['左右交替','先左后右'];
+const scene={read:'pattern',zone:3,sample:7,guard:0,aim:3,tempo:'early'};
+const f=x=>x.toFixed(3), pct=x=>(100*x).toFixed(2)+'%', labs=PingExchange.labels;
+const sign=x=>Math.abs(x)<1e-7?'居中':'偏'+(x<0?'左':'右')+' '+(Math.abs(x)*100).toFixed(1)+'%';
+const mem=a=>a.map(z=>z===1?'左':'右').join('');
+const code=a=>a.map(z=>'<i class="'+(z===1?'l':'r')+'">'+(z===1?'左':'右')+'</i>').join('');
+const shotText=a=>(a.side==='player'?'我':'电脑')+(a.number===1?(a.fault?'发球':'发'):PingExchange.shortLabels[a.action])+(a.fault?(a.fault==='out'?'出界':'触网'):'到 '+a.zone+' 区');
+const flow=e=>'<div class="shots">'+e.shots.map(a=>'<span>'+shotText(a)+'</span>').join('')+'</div>';
+const pairScore=e=>e.score.join(' ∶ ');
+const bar=(name,value,isTop)=>'<div class="chartrow"><span>'+name+'</span><div class="track"><span class="'+(isTop?'top':'')+'" style="width:'+value*100+'%"></span></div><b>'+pct(value)+'</b></div>';
+const pause=()=>new Promise(ok=>requestAnimationFrame(()=>ok()));
+function requireTrue(v,why){if(!v)throw Error(why)}
+let pair=[],revision=0,choice=null,proposalRev=0,battleSeed=6;
+const racket='<svg class="racket" aria-hidden="true" viewBox="0 0 50 44" width="50"><g transform="rotate(-34 25 22)"><rect x="22" y="1" width="6" height="18" rx="1.7" fill="currentColor"/><ellipse cx="25" cy="27" rx="14" ry="15.5" fill="currentColor" stroke="#fff" stroke-width="1.4"/><path d="M19 15Q25 17 31 15" stroke="#fff" fill="none" stroke-width="1.3"/></g></svg>';
+const grid=[{"mode":"pattern","tempo":"early","hist":"131313","left":2604,"right":2707},{"mode":"pattern","tempo":"early","hist":"111333","left":2795,"right":2527},{"mode":"pattern","tempo":"rally","hist":"131313","left":2597,"right":2719},{"mode":"pattern","tempo":"rally","hist":"111333","left":2772,"right":2508},{"mode":"frequency","tempo":"early","hist":"131313","left":2699,"right":2616},{"mode":"frequency","tempo":"early","hist":"111333","left":2699,"right":2616},{"mode":"frequency","tempo":"rally","hist":"131313","left":2687,"right":2605},{"mode":"frequency","tempo":"rally","hist":"111333","left":2687,"right":2605},{"mode":"off","tempo":"early","hist":"131313","left":2782,"right":2699},{"mode":"off","tempo":"early","hist":"111333","left":2782,"right":2699},{"mode":"off","tempo":"rally","hist":"131313","left":2765,"right":2708},{"mode":"off","tempo":"rally","hist":"111333","left":2765,"right":2708}], planGrid=[{"position":-1,"target":3,"raw":[[996,392,475],[945,522,496],[783,841,444]],"stats":[{"action":"block","won":996,"net":263,"out":129,"instant":475},{"action":"drive","won":945,"net":372,"out":150,"instant":496},{"action":"loop","won":783,"net":647,"out":194,"instant":444}],"p":{"fallback":"loop","action":"block","best":"block","gap":0.10400390625,"revised":true,"count":2048},"played":"cpu"},{"position":-1,"target":5,"raw":[[1160,62,337],[1182,99,406],[1132,237,470]],"stats":[{"action":"block","won":1160,"net":62,"out":0,"instant":337},{"action":"drive","won":1182,"net":99,"out":0,"instant":406},{"action":"loop","won":1132,"net":237,"out":0,"instant":470}],"p":{"fallback":"loop","action":"drive","best":"drive","gap":0.0244140625,"revised":true,"count":2048},"played":"cpu"},{"position":0,"target":3,"raw":[[1100,223,517],[1062,310,548],[933,588,531]],"stats":[{"action":"block","won":1100,"net":132,"out":91,"instant":517},{"action":"drive","won":1062,"net":226,"out":84,"instant":548},{"action":"loop","won":933,"net":438,"out":150,"instant":531}],"p":{"fallback":"loop","action":"block","best":"block","gap":0.08154296875,"revised":true,"count":2048},"played":"cpu"},{"position":0,"target":5,"raw":[[1167,54,341],[1184,95,406],[1145,210,476]],"stats":[{"action":"block","won":1167,"net":54,"out":0,"instant":341},{"action":"drive","won":1184,"net":95,"out":0,"instant":406},{"action":"loop","won":1145,"net":210,"out":0,"instant":476}],"p":{"fallback":"loop","action":"loop","best":"drive","gap":0.01904296875,"revised":false,"count":2048},"played":"cpu"},{"position":1,"target":3,"raw":[[1168,115,550],[1136,200,587],[1046,391,588]],"stats":[{"action":"block","won":1168,"net":73,"out":42,"instant":550},{"action":"drive","won":1136,"net":136,"out":64,"instant":587},{"action":"loop","won":1046,"net":305,"out":86,"instant":588}],"p":{"fallback":"loop","action":"block","best":"block","gap":0.0595703125,"revised":true,"count":2048},"played":"cpu"},{"position":1,"target":5,"raw":[[1172,46,342],[1190,88,410],[1166,174,487]],"stats":[{"action":"block","won":1172,"net":46,"out":0,"instant":342},{"action":"drive","won":1190,"net":88,"out":0,"instant":410},{"action":"loop","won":1166,"net":174,"out":0,"instant":487}],"p":{"fallback":"loop","action":"loop","best":"drive","gap":0.01171875,"revised":false,"count":2048},"played":"cpu"}];
+const pickText=id=>$(id).querySelector('[aria-pressed="true"]').textContent;
+const wins=(n,base=4096)=>pct(n/base);
+const nameOf=raw=>raw.answer?labs[raw.answer.action]:raw.first.fault?'发球出界':'发球得分';
+const item=(i,r)=>'<span><b>'+('AB'[i])+'　'+nameOf(r)+'</b>　'+(r.answer?'压力 '+f(r.measure.sentPressure):'无第二板')+' · '+(r.e.winner==='player'?'你得分':'电脑得分')+'</span>';
+let before=null,beforePilot=null;
+function announce(){
+ const [a,b]=pair,prev=before;
+ const idx=1+[7,1,8].indexOf(scene.sample);
+ const bodies=pair.map(r=>[nameOf(r),r.measure.sentPressure,r.e.winner,r.old.x]);
+ const same=prev&&JSON.stringify(prev.bodies)===JSON.stringify(bodies);
+ const info=[pickText('read'),pickText('zone'),pickText('tempo'),'第 '+idx+' 组'].join('　·　');
+ const label=$('historyHeading');
+ label.textContent=!a.answer||!b.answer?'这记发球，电脑有机会接吗？':a.answer.action!==b.answer.action?'同一记上旋长球，电脑为什么一挡一拉？':'同一记上旋长球，为什么两场都'+nameOf(a)+'？';
+ let note='';
+ if(prev&&prev.tempo!==scene.tempo){
+  const can=pair.find(r=>r.answer);
+  note=same?(can?'预案已换。抢攻要求压力低于 '+f(can.lim)+'，这组来球没有越过门槛，稳打时也会挡回。':'预案已换。这一分没有进入接发阶段。'):'预案已换。稳打优先挡回，抢攻还需压力低于本板门槛。';
+ }else if(prev&&prev.sample!==scene.sample)note='换了这一分的随机样本。下方的成对重打始终用同一批起点，便于比较。';
+ else if(prev&&prev.zone!==scene.zone)note='目标由 '+prev.zone+' 区换到 '+scene.zone+' 区。看黄点、电脑用手和接发压力。';
+ else if(scene.read==='pattern')note='两场都发了三左三右。看顺序时，A 向左、B 向右各偏台宽的 6%。';
+ else if(scene.read==='frequency')note='只看次数，两场都是三左三右。电脑均居中，仍保留熟悉发球的加成。';
+ else note='已关闭记忆。电脑均居中，不再获得熟悉发球的加成。';
+ $('feedback').innerHTML='<div class="what">'+info+'</div><div class="quick">'+item(0,a)+item(1,b)+'</div><div class="why">'+note+'</div>';
+ before={...scene,bodies};
+ const saved=pair.map(r=>grid.find(x=>x.hist===r.hist&&x.mode===scene.read&&x.tempo===scene.tempo));
+ $('replay').innerHTML='<div class="result-grid">'+saved.map((r,i)=>{
+  const gap=r.right-r.left;
+  return '<div><h3>'+('AB'[i])+'　'+names[i]+'</h3>'+bar('发左 1 区',r.left/4096,gap<0)+bar('发右 3 区',r.right/4096,gap>0)+'<b>'+(gap===0?'两边同分':(gap>0?'发右':'发左')+'多赢 '+Math.abs(gap)+' 分')+'</b></div>';
+ }).join('')+'</div><p>这是当前记忆和战术下预先跑好的结果，每场各 4,096 对。每对都比较左、右两个目标，改变单次样本或当前目标不会改变这张表。点击上方按钮可用相同起点在本机核验。</p>';
+}
+function pilotSummary(row,done=false){
+ const now=row.stats.find(x=>x.action===row.p.action), plan=row.stats.find(x=>x.action===row.p.fallback);
+ const base=beforePilot;
+ const press=choice.live.decision.pressure;
+ const lift=row.stats.find(x=>x.action==='loop');
+ const note=base&&base.aim!==scene.aim&&base.guard===scene.guard?
+ '仅换回球落点。来球没变，压力仍为 '+f(press)+'。同样拉球，单分得分率由 '+wins(base.loop,2048)+' 变为 '+wins(lift.won,2048)+'。':
+ base&&base.guard!==scene.guard?'换了起始站位。接发压力由 '+f(base.press)+' 变为 '+f(press)+'，越小越从容。':
+ '先看得分率，再看是否值得换招。只换目标时，来球压力保持不变。';
+ const cap=done?'本机已验证':'已载入预计算结果';
+ $('pilotFeedback').innerHTML='<div class="what">我方'+pickText('guard')+'　·　回'+pickText('aim')+'　·　'+cap+'</div>'+
+ '<div class="quick"><span>原预案　<b>'+labs[row.p.fallback]+' '+wins(plan.won,2048)+'</b></span><span>建议　<b>'+labs[row.p.action]+' '+wins(now.won,2048)+'</b></span></div><div class="why">'+note+'</div>';
+}
+function showPreview(){
+ const row=planGrid.find(t=>t.position===scene.guard&&t.target===scene.aim);
+ requireTrue(row&&row.p.count===2048,'缺少此局面');
+ pilotSummary(row);
+ $('estimates').innerHTML='<p>已载入每种 2,048 次的预计算值，正在本机复核。</p>'+row.stats.map(v=>bar(labs[v.action],v.won/row.p.count,v.action===row.p.best)).join('');
+}
+function verifyPilot(x,z){
+ const row=planGrid.find(t=>t.position===scene.guard&&t.target===scene.aim);
+ requireTrue(JSON.stringify(x.stats)===JSON.stringify(row.stats)&&z.action===row.p.action,'试打与预计算不符');
+ pilotSummary(row,true);
+}
+function rememberPilot(){
+ if(!choice)return;
+ const row=planGrid.find(t=>t.position===choice.originGuard&&t.target===choice.target);
+ if(row)beforePilot={aim:choice.target,guard:row.position,press:choice.live.decision.pressure,loop:row.stats.find(x=>x.action==='loop').won};
+}
+function fail(err){
+ $('startup').hidden=false;
+ $('startup').textContent='推演中断，结果未更新。请重新打开此文件。'+String(err?.message||err);
+ $('startup').scrollIntoView({block:'center'});
+}
+
+
+function play(hist){
+ const mode=scene.read==='frequency'?'frequency':'pattern';
+ const t=TableLoop.start({key:20,mode,memory:scene.read==='off'?0:6,tempo:scene.tempo});
+ requireTrue(t.prepare(hist),'未能重现 6 平');
+ const {s}=t;
+ const old={x:s.aiX,forecast:s.scouting.forecast,tempo:s.scouting.tempo,wing:s.scouting.wing};
+ const e=t.step(scene.zone,scene.sample),first=e.shots[0],answer=e.shots[1],measure=first.metrics;
+ const inherited=s.scouting;
+ const abilities=s.profiles.cpu;
+ const lim=answer?.hand ? .4+(abilities[answer.hand]+abilities.closeTable-150)/220+(answer.hand===old.wing?.07:-.05)+(old.tempo==='early'?.045:0):null;
+ const accept=PingExchange.resolve({number:2,incoming:{short:measure.shortBall,spin:'topspin',pressure:measure.sentPressure,action:'serveTop',attacking:false},intent:'control'}).options;
+ requireTrue(e.index===13 && (!answer||accept.includes(answer.action)) && s.server==='player','回球校验失败');
+ return {hist,t,e,first,answer,measure,old,lim,accept,now:inherited};
+}
+function court(row){
+ const shift=row.old.x;
+ return '<div class="minitable" style="--p:'+shift*100+'%" role="img" aria-label="电脑起始站位在台宽的 '+(shift*100).toFixed(0)+'%，发球目标是 '+scene.zone+' 区">'+racket+'<div class="half">'+[1,2,3].map(z=>'<span>'+(scene.zone===z?'<i class="landing">'+z+'</i>':z)+'</span>').join('')+'</div></div>';
+}
+function renderRow(r,i){
+ const {e,answer,measure,old,now,first}=r;
+ const early=answer?(answer.hand==='forehand'?'正手':'反手')+labs[answer.action]:first.fault?'发球出界':'发球直接得分';
+ const score=(e.winner==='player'?'我方得分':'电脑得分')+'　'+pairScore(e);
+ const after=scene.read==='off'?'不保留历史':mem(now.playerServes);
+ let clue='左右各占 50%';
+ if(scene.read==='pattern')clue='前两次发右后，下一球都发'+(i?'右':'左');
+ if(scene.read==='off')clue='不参考发球记录';
+ const guard=sign(old.x-.5);
+ const press=answer?'接发压力 '+f(measure.sentPressure):'没有第二板';
+ return '<article class="scene '+(i?'alt':'')+'"><div class="line"><h3>'+String.fromCharCode(65+i)+'　'+names[i]+'</h3><div class="seq" aria-label="我方前六次有效发球">'+code([...r.hist].map(Number))+'</div></div>'+
+ court(r)+'<div class="players"><strong>电脑'+guard+'</strong><span>'+clue+'</span></div>'+
+ '<div class="action"><b>'+early+'</b><span>'+press+'</span></div>'+flow(e)+
+ '<div class="bottom"><b>'+score+'</b><span>共 '+e.shots.length+' 板</span></div>'+
+ '<div class="line small"><span>更新后　'+after+'</span><span>下次'+sign(now.offset)+'</span></div></article>';
+}
+function render(){
+ revision++;
+ $('replay').replaceChildren();$('reroll').disabled=false;$('reroll').textContent='两场各复算 4,096 对';$('rbar').hidden=true;
+ pair=paths.map(play);announce();
+ $('pair').innerHTML=pair.map(renderRow).join('');
+ const [a,b]=pair;
+ let msg=scene.read==='frequency'?'只看次数，两组都是三左三右。电脑都居中，接发方式和这一分的结果也相同。':scene.read==='off'?'关闭记忆后，两场都不偏站，也没有熟悉发球的加成。电脑仍能按来球选择动作。':
+  a.first.fault||b.first.fault?'发球出界的那一场照常计分，六次有效发球的记录保持不变。':
+  !a.answer||!b.answer?'出现发球直接得分时，这一分没有第二板。有效发球仍进入下一次预判。':
+  scene.tempo==='rally'?'电脑仍然根据历史提前站位。改成稳打相持后，即使提前守对一侧，电脑也优先挡回这记上旋长球。':
+  a.answer.action===b.answer.action?'预判让接发压力发生变化。两边的压力仍在同一条抢攻门槛之上，所以都选择挡回。':
+  '接发压力低于 '+f(a.lim)+' 时，这名电脑会抢攻。A 的压力高，只挡回来。B 预判对了方向，有余地拉起。';
+ if(a.answer&&b.answer&&a.answer.action!==b.answer.action&&a.e.winner===b.e.winner)msg+=' 这次两场得分方相同，接发选择不能决定整分输赢。';
+ $('explain').textContent=msg;
+ const reason=scene.read==='pattern'?'两组最后都是右。回看此前有后续记录的两次右发球，A 随后两次都发左，B 随后两次都发右。综合总次数后，各自偏向一侧的权重是 83.3%。这只是预判权重，不能当成得分率。':scene.read==='frequency'?'电脑只统计左、中、右各出现几次。两组都是三左三右，因此左右各占一半。':'本次没有保留发球历史。两边只依据当前的来球、球员能力和战术决定接发。';
+ $('mechanism').innerHTML='<p><b>第二层先读历史。</b> '+reason+'</p>'+
+ '<p><b>第一层计算接球难度。</b> 球拍标出发球前的站位，黄色数字是你瞄准的底线区。偏移按台宽计算。预判改变了起始站位，也按发球方向与旋转的熟悉程度减少接发压力。</p>'+
+ (a.answer&&b.answer?'<p>这次 A、B 横向追球距离分别相当于台宽的 '+pct(a.measure.stretch)+'、'+pct(b.measure.stretch)+'。规则允许'+a.accept.map(x=>labs[x]).join('、')+'，不允许搓球。'+(scene.tempo==='early'?'当前抢攻门槛为 '+f(a.lim)+'，会随正反手和球员能力改变。':'在稳打相持预案下，电脑接这类发球时优先挡回。')+'压力值是游戏内部指标，越低越从容。</p>':'')+
+ '<p><b>第一层再把真实结果交回第二层。</b> 每分结束时，若记忆开启且已满 6 次，新的有效发球挤掉最早的一条。电脑下次接发时使用更新后的判断。前六次发球都在两场比赛中按固定顺序实际跑过，后续回球均按预案打 5 区。</p>'+
+ '<p>切到“只看次数”可隔离顺序的作用。切到“关闭记忆”还会关掉熟悉程度加成。随机样本是选出的教学案例，不用于估计胜率。</p>';
+}
+async function reroll(){
+ const id=++revision;
+ const btn=$('reroll'),barEl=$('rbar'),n=4096;
+ btn.disabled=true;barEl.hidden=false;barEl.firstElementChild.style.width='0%';$('replay').replaceChildren();
+ const data=pair.map(r=>{
+  const seed=6173+71*r.e.index+r.first.number;
+  return {r,trial:PingPaired.batch(r.first,{target:4-scene.zone,spinId:r.first.spinId},{seed,follow:'center'}),before:JSON.stringify(r.t.s)};
+ });
+ for(let i=0;i<n;i+=128){
+  await pause();if(id!==revision)return;
+  for(const c of data)c.trial.take(128);
+  barEl.firstElementChild.style.width=((i+128)/n*100)+'%';
+  btn.textContent='每场已试 '+(i+128).toLocaleString('en-US')+' 对';
+ }
+ if(id!==revision)return;
+ const html=data.map(({r,trial,before},i)=>{
+   requireTrue(before===JSON.stringify(r.t.s),'重打影响了主局');
+   const a=trial.snapshot(),L=scene.zone===1?a.a:a.b,R=scene.zone===3?a.a:a.b;
+   const ref=grid.find(v=>v.hist===r.hist&&v.mode===scene.read&&v.tempo===scene.tempo);requireTrue(ref.left===L.won&&ref.right===R.won,'复算与预计算不符'); const point=(R.won-L.won)*100/n;
+   const direction=point>0?'发右':point<0?'发左':'两边';
+   const diff=point===0?'相同':direction+'多赢 '+Math.abs(R.won-L.won)+' 分，约高 '+Math.abs(point).toFixed(2)+' 个百分点';
+   return '<div><h3>'+String.fromCharCode(65+i)+'　'+names[i]+'</h3>'+bar('发左 1 区',L.won/n,point<0)+bar('发右 3 区',R.won/n,point>0)+'<b>'+diff+'</b><div class="more">左 '+L.won.toLocaleString('en-US')+' 分，右 '+R.won.toLocaleString('en-US')+' 分 · 主局仍为 '+pairScore(r.e)+'</div></div>';
+ }).join('');
+ $('replay').innerHTML='<div class="result-grid">'+html+'</div><p>每场 4,096 对，每对两次。已检查两场主局的比分、发球记录和比赛状态均未改变。结果只适用于当前设置。相同条件会复用随机起点。</p>';
+ barEl.hidden=true;btn.textContent='再次复算 4,096 对 / 场';btn.disabled=false;
+}
+function fresh(auto=true){
+ rememberPilot();
+ ++proposalRev;battleSeed=6;
+ choice=PrepTest.prepare({position:scene.guard,serveSeed:9,target:scene.aim});
+ choice.originGuard=scene.guard;const {live,options}=choice;
+ requireTrue(!live.game.chooseShot('push')&&!live.game.chooseShot('finish'),'限制动作失效');
+ $('legals').innerHTML='<p>来球是你的 9 区底线弱上旋。将回 '+scene.aim+' 区，接发压力为 '+f(live.decision.pressure)+'，当前预案是'+labs[live.decision.action]+'。</p><div class="tags">'+options.map(a=>'<span class="chip">'+labs[a]+'</span>').join('')+'<span class="chip bad">搓球不可用</span><span class="chip bad">冲杀不可用</span></div>';
+ for(const n of ['estimates','suggest','played'])$(n).replaceChildren();
+ $('evaluate').disabled=false;$('evaluate').textContent='每种试打 2,048 次';$('tbar').hidden=true;
+ $('playone').disabled=true;$('playone').textContent='执行这一分';
+ showPreview();if(auto)rank().catch(fail);
+}
+async function rank(){
+ const id=++proposalRev,x=choice,stamp=JSON.stringify(x.live.s),p=$('tbar'),btn=$('evaluate');
+ btn.disabled=true;p.hidden=false;p.firstElementChild.style.width='0%';
+ for(let i=0;i<2048;i+=128){
+   await pause();if(id!==proposalRev)return;
+   x.take(128);p.firstElementChild.style.width=(i+128)/2048*100+'%';
+   btn.textContent='每种已试 '+(i+128).toLocaleString('en-US')+' 次';
+ }
+ requireTrue(JSON.stringify(x.live.s)===stamp,'试打改变了主局');
+ p.hidden=true;btn.textContent='已完成 6,144 次';
+ const z=x.pick(); verifyPilot(x,z); btn.disabled=false;btn.textContent='再次复算 6,144 次';
+ $('estimates').innerHTML='<table><thead><tr><th>动作</th><th>赢分次数</th><th>单分得分率</th><th>本板失误率</th></tr></thead><tbody>'+x.stats.map(v=>'<tr class="'+(v.action===z.best?'best':'')+'"><td>'+labs[v.action]+'</td><td>'+v.won.toLocaleString('en-US')+'</td><td>'+pct(v.won/z.count)+'</td><td>'+pct((v.net+v.out)/z.count)+'</td></tr>').join('')+'</tbody></table><p>浅绿行的模拟得分率最高。本板失误包括触网和出界。试打结束时，主局仍在等待第二板。</p>';
+ const [defend,,attack]=x.stats;
+ const direct=(row)=>'直接拿下 '+row.instant+' 分，后续回合又赢 '+(row.won-row.instant)+' 分';
+ $('estimates').insertAdjacentHTML('beforeend','<details><summary>如果只看这一板直接得分呢？</summary><div class="details"><p>挡回'+direct(defend)+'。拉球'+direct(attack)+'。两部分相加，才是各自最终赢下的分数。</p><p>挡回触网或出界 '+(defend.net+defend.out)+' 次，拉球 '+(attack.net+attack.out)+' 次。</p></div></details>');
+ $('suggest').innerHTML='<div class="advice"><b>'+(z.revised?'改用':'保留')+labs[z.action]+'。</b> '+(z.best===z.fallback?'原预案的模拟得分率已经最高。':labs[z.best]+'比原预案高 '+(100*z.gap).toFixed(2)+' 个百分点，'+(z.revised?'达到了':'还没达到')+'换招门槛。')+'</div>';
+ const check=[{"position": -1, "target": 3, "newRule": {"fallback": "loop", "action": "block", "best": "block", "gap": 0.095947265625, "revised": true, "count": 16384}}, {"position": -1, "target": 5, "newRule": {"fallback": "loop", "action": "loop", "best": "drive", "gap": 0.0181884765625, "revised": false, "count": 16384}}, {"position": 0, "target": 3, "newRule": {"fallback": "loop", "action": "block", "best": "block", "gap": 0.071533203125, "revised": true, "count": 16384}}, {"position": 0, "target": 5, "newRule": {"fallback": "loop", "action": "loop", "best": "drive", "gap": 0.01361083984375, "revised": false, "count": 16384}}, {"position": 1, "target": 3, "newRule": {"fallback": "loop", "action": "block", "best": "block", "gap": 0.044921875, "revised": true, "count": 16384}}, {"position": 1, "target": 5, "newRule": {"fallback": "loop", "action": "loop", "best": "drive", "gap": 0.00811767578125, "revised": false, "count": 16384}}].find(o=>o.position===scene.guard&&o.target===scene.aim);
+ const again=check.newRule, consistent=again.action===z.action;
+ const gains=(again.gap*100).toFixed(2);
+ $('suggest').insertAdjacentHTML('beforeend','<details><summary>换一批随机数，换招的决定还一样吗？</summary><div class="details"><p>我用另一批随机数预先复核了这个局面，每个动作各试 16,384 次。'+labs[again.best]+'的得分率最高，比原预案高 '+gains+' 个百分点。按相同的门槛，程序会选'+labs[again.action]+'。'+(consistent?'两批的执行选择一致。':'两批选择不同，说明这次比较靠近门槛。')+'这批结果只用于复核，不参与当前出手。</p></div></details>');
+ $('playone').disabled=false;
+}
+function playOne(){
+ const seed=battleSeed++;const at=seed===6?choice.live:PrepTest.incoming({position:scene.guard,serveSeed:9});
+ const z=choice.pick();
+ requireTrue(at.s.phase==='player'&&at.game.playerTurn().options.includes(z.action),'击球状态已改变');
+ const e=seed===6?choice.execute(seed):at.finish(z.action,scene.aim,seed);
+ requireTrue(e?.index===3&&e.shots[1].action===z.action&&at.s.events.length===3,'未能按提议出手');
+ $('played').innerHTML='<div class="event"><h3>样本 '+(seed-5)+'　'+(e.winner==='player'?'我方得分':'电脑得分')+'　'+pairScore(e)+'</h3>'+flow(e)+'<p>主局只增加一分。再次点击会回到同一个 1 平局面，用另一组随机数实打。模拟得分率较高也可能输掉这一分。</p></div>';
+ $('playone').textContent='换一组随机数再打';
+}
+function show(tab){
+ if(tab==='pilot'&&!choice)fresh();
+ for(const id of ['example','pilot'])$(id).hidden=id!==tab;
+ for(const b of document.querySelectorAll('[data-page]'))b.setAttribute('aria-pressed',String(b.dataset.page===tab));
+}
+function setup(){
+ for(const b of document.querySelectorAll('[data-page],[data-goto]'))b.addEventListener('click',()=>{show(b.dataset.page||b.dataset.goto);if(b.dataset.goto){document.querySelector('[data-page="'+b.dataset.goto+'"]').focus();window.scrollTo(0,0)}});
+ for(const id of ['read','zone','tempo','guard','aim']){
+  const area=$(id);for(const b of area.querySelectorAll('button'))b.addEventListener('click',()=>{
+   if(b.getAttribute('aria-pressed')==='true'){const idText=['guard','aim'].includes(id)?'pilotFeedback':'feedback'; $(idText).querySelector('.why').textContent='当前已选“'+b.textContent+'”。请选择另一项，或用下方按钮复算同一局面。';return;}
+   for(const p of area.children)p.setAttribute('aria-pressed',String(p===b));
+   scene[id]=id==='read'||id==='tempo'?b.dataset.v:Number(b.dataset.v);
+   if(id==='read'||id==='zone'||id==='tempo')render();else fresh();
+  });
+ }
+ $('sample').addEventListener('change',()=>{scene.sample=Number($('sample').value);render()});
+ $('reroll').addEventListener('click',()=>reroll().catch(fail));
+ $('evaluate').addEventListener('click',()=>fresh());
+ $('playone').addEventListener('click',playOne);
+ render();$('startup').hidden=true;
+}
+window.addEventListener('error',e=>fail(e.error));setup();
+})();
+</script>
+</body></html>

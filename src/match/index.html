@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101715">
+  <meta name="game-release" content="dev">
+  <title>九格球台 · 乒乓球单打</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="players.js"></script>
+  <script defer src="exchange.js"></script>
+  <script defer src="playbook.js"></script>
+  <script defer src="opponent.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="court.js"></script>
+  <script defer src="tactics.js"></script>
+  <script defer src="character.js"></script>
+  <script defer src="match-ui.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <h1 class="brand"><i class="brand-mark" aria-hidden="true"></i>九格球台<span>回合制单打 · 11 分制</span></h1>
+      <nav aria-label="游戏工具">
+        <button id="opponent-settings" aria-haspopup="dialog" class="nav-button"><i class="sliders-icon" aria-hidden="true"></i>对手设置</button>
+        <button id="sound" class="nav-button" aria-pressed="false"><i class="sound-icon" aria-hidden="true">♪</i><span>音效关</span></button>
+        <button id="help" class="nav-button"><i class="help-icon" aria-hidden="true">?</i>玩法</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="character" aria-label="球员与成长"></section>
+    <div class="layout">
+      <section class="arena" aria-label="球场与比分">
+        <div class="scoreboard">
+          <div class="team home"><div class="team-name"><i></i><span id="player-name">你</span></div><div class="meta" id="player-model">PLAYER</div></div>
+          <div class="score" aria-label="比分"><b id="player-score">0</b><i>:</i><b id="cpu-score">0</b></div>
+          <div class="team away"><div class="team-name"><span id="cpu-name">电脑</span><i></i></div><div class="meta" id="cpu-model">CPU</div></div>
+        </div>
+        <div class="court-wrap">
+          <canvas id="court" aria-label="透视球台。对方半台划分为九格，也可使用旁边的九个按钮选择落点。"></canvas>
+          <span class="court-tag"><i></i><span id="court-tag">等待发球</span></span>
+          <span id="stroke-tag" class="court-tag stroke-tag" hidden></span>
+        </div>
+        <div class="ticker"><div><i class="signal" aria-hidden="true"></i><span id="status" role="status">选择落点，准备发球</span></div><span class="rally">已击球 <b id="rally">00</b> 板</span></div>
+        <button id="scout-strip" type="button" aria-controls="match-insights">
+          <span class="track-label"></span><span class="track-history"></span>
+          <span class="track-reading"></span><span class="track-link">对局观察</span>
+        </button>
+      </section>
+      <aside class="panel" aria-label="击球控制">
+        <div class="panel-heading"><i class="target-icon" aria-hidden="true"></i><h2>落点选择</h2></div>
+        <div class="orientation"><i></i>对方底线<i></i></div>
+        <div class="grid" role="group" aria-label="九宫格落点">
+          <button data-cell="1" aria-label="1 区，左侧底线">1</button><button data-cell="2" aria-label="2 区，中路底线">2</button><button data-cell="3" aria-label="3 区，右侧底线">3</button>
+          <button data-cell="4" aria-label="4 区，左侧中台">4</button><button data-cell="5" aria-label="5 区，中路中台" aria-pressed="true">5</button><button data-cell="6" aria-label="6 区，右侧中台">6</button>
+          <button data-cell="7" aria-label="7 区，左侧近网">7</button><button data-cell="8" aria-label="8 区，中路近网">8</button><button data-cell="9" aria-label="9 区，右侧近网">9</button>
+        </div>
+        <div class="net-label"><i></i>球网<i></i></div>
+        <section id="turn-picker" aria-labelledby="turn-name">
+          <div class="turn-caption"><strong id="turn-name">发球旋转</strong><span id="turn-mode"></span></div>
+          <div class="turn-options" role="group" aria-labelledby="turn-name"></div>
+          <p id="turn-detail"></p>
+        </section>
+        <button class="plan-shortcut" id="plan-shortcut" type="button"><span>战术板</span><strong id="plan-brief">查看本局布置</strong></button>
+        <div class="choice"><span>当前落点</span><strong id="selection">5 区 · 中路中台</strong></div>
+        <button class="primary" id="act"><i class="play" aria-hidden="true"></i><span id="action-label">发球</span><kbd>Space</kbd></button>
+        <div class="secondary"><button id="pause"><i class="pause-icon" aria-hidden="true"></i><span>暂停</span></button><button id="reset"><i aria-hidden="true">↻</i>重新开局</button></div>
+      </aside>
+    </div>
+    <section id="tactics" aria-label="战术布置与球员能力"></section>
+    <footer><span class="footer-mark" aria-hidden="true"></span><span>操作提示</span><span class="key-help"><kbd>1–9</kbd> 选择落点 <b>·</b> <kbd>空格</kbd> 发球 / 击球</span><span class="touch-help">轻点九宫格选择落点，再点发球或击球</span><span id="release-version">开发版</span></footer>
+  </main>
+  <dialog class="opponent-dialog" id="opponent-dialog" aria-labelledby="tune-title">
+    <form id="opponent-form">
+      <div class="tune-heading">
+        <h2 id="tune-title">对手设置</h2>
+        <button type="button" class="close-tune" aria-label="关闭对手设置">×</button>
+      </div>
+      <fieldset>
+        <div class="tune-model tactics-field">
+          <label for="tune-model">电脑球员</label><select id="tune-model" name="model"></select>
+        </div>
+        <div class="tune-summary"><strong id="tune-identity"></strong><span id="tune-total"></span></div>
+        <div class="tune-presets" role="group" aria-label="电脑配点模板">
+          <button type="button" data-modifier="-10">轻松</button>
+          <button type="button" data-modifier="0">原始配点</button>
+          <button type="button" data-modifier="8">加强</button>
+        </div>
+        <div id="cpu-ratings"></div>
+        <div class="tune-fields">
+          <label class="tactics-field">开局打法<select name="start" id="cpu-start">
+            <option value="auto">按能力选择</option>
+            <option value="early">抢前三板</option>
+            <option value="rally">稳打相持</option>
+          </select></label>
+          <label class="tactics-field">发球记忆<select name="memory" id="cpu-memory"></select></label>
+          <label class="tactics-field">主战术复盘<select name="review" id="cpu-review"></select></label>
+        </div>
+      </fieldset>
+      <div class="tune-report">
+        <strong id="tune-style"></strong>
+        <p id="tune-reason"></p>
+        <p id="tune-learning"></p>
+      </div>
+      <p id="tune-note" role="status"></p>
+      <div class="dialog-actions">
+        <button class="restore-tune" type="button">恢复默认</button>
+        <button class="quiet" id="tune-cancel" type="button">取消</button>
+        <button class="confirm" id="tune-apply" type="submit">保存并使用</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <section><span class="modal-mark" aria-hidden="true"></span><h2 id="modal-title"></h2><div id="modal-text"></div><div class="dialog-actions"><button id="modal-back" class="quiet"></button><button id="modal-ok" class="confirm"></button></div></section>
+  </dialog>
+</body>
+</html>

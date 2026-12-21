@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10241e">
+  <meta name="description" content="九格球台，一场能停下来想清每一板的回合制乒乓球单打。预判发球、选择落点、重打关键球。支持离线体验。">
+  <title>九格球台 · 回合制乒乓球单打</title>
+  <style>__STYLE__</style>
+</head>
+<body>
+  <a class="skip" href="#start">跳到比赛</a>
+  <header class="wrap top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <path d="M2 2H21V11H32V32H2Z" fill="#caff72"/>
+        <path d="M11.5 1V33M22 1V33M1 11.5H33M1 22H33" stroke="#10241e" stroke-width="2"/>
+        <circle cx="27.7" cy="6.2" r="4.3" fill="#ff8659"/>
+      </svg>
+      <span>九格球台</span>
+    </div>
+    <nav aria-label="选择模式">
+      <a class="quiz-link" href="#seventh">猜第七球</a>
+      <a href="./practice.html">算球练习</a>
+      <a href="./lab.html">战术实验室</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="start" aria-labelledby="lead">
+      <div class="intro">
+        <div class="eyebrow"><span>__VERSION__</span> 回合制乒乓球单打</div>
+        <h1 id="lead">这一板，<br>你打<span>哪一格</span>？</h1>
+        <p class="summary">看对手站位，选旋转，定落点。每一板都能停下来想。先得 11 分且领先 2 分，就赢下这一局。</p>
+        <div class="buttons">
+          <a class="primary" href="./play.html">开始单打
+            <svg width="21" height="21" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10H17M11 4L17 10L11 16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </a>
+          <a class="download" href="./__DOWNLOAD__" download="__FILE__">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2V13M5 8L10 13L15 8M3 13V17H17V13" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"/></svg>
+            __LINK__
+          </a>
+        </div>
+        <p class="file-tip">__DESC__</p>
+      </div>
+      <figure class="art" aria-label="九格落点示意图。你站在近端，3 区在对方球台右侧底线。">__COURT__</figure>
+    </section>
+    <section id="seventh" class="warmup" aria-labelledby="question">
+      <div class="wrap exercise">
+        <div class="question">
+          <div class="eyebrow"><span>6 ∶ 6</span> 算球练习 · 你的第七次发球</div>
+          <h2 id="question">这一球，哪一局会被抢攻？</h2>
+          <p>两局都是三左三右，电脑会根据顺序提前站位。第七次，你都发上旋长球到右侧底线 3 区。</p>
+          <div class="answers" role="group" aria-label="先猜一猜">
+            <button data-answer="a">只有 A 局</button>
+            <button data-answer="b">只有 B 局</button>
+            <button data-answer="same">两局一样</button>
+          </div>
+          <div id="after" hidden>
+            <h3 id="verdict" aria-live="polite" tabindex="-1"></h3>
+            <p id="explanation"></p>
+            <button class="again" id="reset">↺  重新猜</button>
+          </div>
+          <noscript>请用浏览器打开文件并允许 JavaScript 运行。网盘预览可能无法操作。</noscript>
+        </div>
+        <div class="history" aria-label="两局发球记录">
+          <div class="legend"><span>局次</span><span>前六次有效发球</span><span>第七次</span></div>
+          <div class="row" id="a">
+            <div class="line"><strong>A</strong><div class="balls" aria-label="左、右、左、右、左、右"><i>左</i><i class="r">右</i><i>左</i><i class="r">右</i><i>左</i><i class="r">右</i></div><em>右</em></div>
+            <div class="result" hidden><span></span><b></b></div>
+          </div>
+          <div class="row" id="b">
+            <div class="line"><strong>B</strong><div class="balls" aria-label="左、左、左、右、右、右"><i>左</i><i>左</i><i>左</i><i class="r">右</i><i class="r">右</i><i class="r">右</i></div><em>右</em></div>
+            <div class="result" hidden><span></span><b></b></div>
+          </div>
+          <div id="adjust" hidden>
+            <div class="switches" role="group" aria-label="发球记忆">
+              <span>记忆</span><button data-mode="pattern">也看顺序</button><button data-mode="frequency">只看次数</button><button data-mode="off">关闭</button>
+            </div>
+            <div class="switches" role="group" aria-label="打法偏好">
+              <span>打法</span><button data-style="early">抢前三板</button><button data-style="rally">稳打相持</button>
+            </div>
+          </div>
+          <p class="tip" id="hint">左右按你的视角。先选一个答案，再试着改变电脑的记忆和打法。</p>
+          <p class="tip small">取自战术实验室第 1 组固定样本。正式版根据发球频次预判，练习版还可考虑顺序。</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap routes" aria-label="继续体验">
+      <a href="./practice.html">
+        <span class="kicker">亲手重打</span><h2>算球练习 <span>↗</span></h2>
+        <p>先猜回球方向。打完一分，打开「算球手记」，换个落点重试，看看这一步值不值。</p>
+      </a>
+      <a href="./lab.html">
+        <span class="kicker">拆解对手</span><h2>战术实验室 <span>↗</span></h2>
+        <p>把长球改发到左边，看看电脑的站位、接球压力和出手选择有何变化。</p>
+      </a>
+    </section>
+  </main>
+  <footer class="wrap"><span>九格球台　·　无需登录，比赛在浏览器内运行</span><a href="#start">回到开局 ↑</a></footer>
+  <script>__SCRIPT__</script>
+</body>
+</html>

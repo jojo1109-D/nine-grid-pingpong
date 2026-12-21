@@ -1,0 +1,266 @@
+/* Practice copy. Keep the controls accessible without moving the table as turns change. */
+[hidden] { display:none !important; }
+:root { --mint:#86e1c5; --darkpad:#14221d; }
+#spin-panel { min-width:0; }
+.spin-pickers { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px; }
+.spin-pickers label,.book-field { display:grid;min-width:0;gap:3px;font-size:12px;color:var(--muted); }
+.spin-pickers select,.book-field select {
+  line-height:1.4;min-width:0;max-width:100%;min-height:34px;border:1px solid #566e5d;
+  background:var(--darkpad);color:#f1f6ec;border-radius:6px;font:600 14px system-ui,"Microsoft YaHei",sans-serif;padding:4px 5px;
+}
+.spin-pickers select:disabled { color:#99a699;border-color:#38463b;opacity:.65; }
+.spin-pickers select:focus-visible,.book-field select:focus-visible { outline:2px solid var(--lime);outline-offset:1px; }
+.spin-tray,.practice-strip,.book-head,.book-foot,.forecast-title { display:flex;justify-content:space-between;align-items:center;gap:8px; }
+.spin-tray { margin-top:5px;font-size:12px; }
+.spin-tray b { color:var(--lime);font-weight:600; }
+.spin-tray button { padding:2px 3px;min-height:27px;font-size:12px;line-height:1.4;background:none;border:0;color:var(--mint); }
+.spin-tray button:hover:enabled { text-decoration:underline; }
+.practice-strip { min-height:53px;padding:9px 16px;border-top:1px solid #34473b;background:#1a2c24; }
+.practice-strip>div { display:flex;flex-wrap:wrap;gap:3px 14px;align-items:center; }
+#court-clue { font-size:13px;line-height:1.5;color:#dde9dd; }
+#last-clue { font-size:12px;color:var(--muted); }
+.practice-strip button,#notebook button {
+  padding:7px 12px;min-height:35px;line-height:1.35;color:var(--text);background:#243a2f;
+  border:1px solid #476251;border-radius:7px;font-size:13px;font-weight:550;
+}
+.practice-strip button { flex:none;color:var(--lime);background:#263a29;border-color:#516b43; }
+.practice-strip button span { margin-left:5px; }
+.practice-strip>.practice-actions { flex:none;flex-wrap:nowrap;gap:8px; }
+#call-return { color:var(--mint);border-color:#366454;background:#173a31; }
+#prediction .guess-row button {
+  display:grid;gap:3px;padding:9px 6px;border-radius:8px;border:1px solid #46604f;background:#17251d;font-size:17px;font-weight:700;
+}
+#prediction .guess-row button span { font:13px var(--mono);color:var(--muted); }
+#prediction .guess-row button:hover,#prediction .guess-row button[aria-pressed=true] { border-color:var(--lime);color:var(--lime); }
+#prediction section { padding:19px; }
+#prediction p { font-size:14px;line-height:1.65;color:var(--muted); }
+.guess-summary { display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px; }
+.guess-summary strong,.book-point .guess-result { color:var(--mint); }
+.guess-summary span { color:var(--muted);font-size:12px; }
+.practice-strip button:hover,#notebook button:hover:enabled { border-color:var(--lime);color:var(--lime); }
+.serve-pool { grid-column:span 2; }
+#turn-detail { min-height:18px; }
+#turn-picker.is-serving .turn-caption { display:none; }
+#notebook { width:min(680px,calc(100vw - 24px));max-height:min(90vh,900px);max-height:min(90dvh,900px);
+  background:linear-gradient(150deg,#1e3027,#18251f 65%);border:1px solid #4e6957;overscroll-behavior:contain; }
+#notebook h3 { font-size:18px;line-height:1.4;margin:0 0 9px;color:var(--text); }
+#notebook p { font-size:14px;line-height:1.75;letter-spacing:0;color:#d2ded5;margin:7px 0; }
+#notebook p.fineprint,#notebook .point-meta { font-size:12px;line-height:1.65;color:#acbfb1; }
+.book-head { padding:18px 22px 13px; }
+.book-head small { color:var(--mint);font-size:11px;letter-spacing:.12em;display:block;margin-bottom:4px; }
+#notebook #book-close { width:38px;min-height:38px;font-size:24px;font-weight:400;padding:0;background:none; }
+#notebook .book-nav {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px 20px 0;background:#1e2f26;
+  position:sticky;top:0;z-index:2;border-bottom:1px solid #354b3d;
+}
+#notebook .book-nav button { background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 2px 10px;min-height:42px;color:#acbfb1;font-size:14px; }
+#notebook .book-nav [aria-pressed=true] { color:var(--lime);border-bottom-color:var(--lime); }
+#notebook[open] { display:flex;flex-direction:column;overflow:hidden; }
+#notebook .book-head,#notebook .book-nav { flex:none; }
+#book-page { padding:20px 22px 22px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin; }
+.book-presets,.guess-row,#quiz-history { display:flex;flex-wrap:wrap;gap:6px; margin:12px 0; }
+#notebook .book-presets button { padding:6px 10px;font-size:12px; }
+#notebook .question { color:var(--text);font-weight:600; }
+#quiz-history { background:var(--darkpad);padding:12px;border-radius:10px;gap:7px; }
+#notebook .hist-button { display:grid;flex:1;justify-items:center;min-width:0;gap:4px;background:#1d322a;border-color:#335848;padding:7px 5px; }
+#notebook .hist-button[data-lane="2"] { background:#293825;border-color:#50633c; }
+.hist-button small { font:12px var(--mono);color:var(--muted); }
+.hist-button b { color:var(--mint);font-size:18px; }
+.hist-button[data-lane="2"] b { color:var(--lime); }
+.hist-button[data-lane="1"] b { color:#f5e6c5; }
+.guess-row button { flex:1; }
+#notebook .guess-row [aria-pressed=true],#notebook .branch-grid [aria-pressed=true],#notebook .run-branch {
+  background:var(--lime);color:#152511;border-color:var(--lime);font-weight:750;
+}
+#notebook .guess-row [aria-pressed=true]:hover,#notebook .branch-grid [aria-pressed=true]:hover,#notebook .run-branch:enabled:hover { color:#152511;background:#e2ffa6; }
+#notebook .muted-message,#notebook .guess-message { border-radius:6px;line-height:1.65;color:#c3d3c6;background:var(--darkpad);font-size:13px;padding:11px 13px;margin:12px 0; }
+#notebook .guess-message { color:var(--lime); }
+.read-compare { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+#notebook section.forecast { padding:12px 14px;border:1px solid #3a5646;border-radius:10px;min-width:0; }
+.forecast-title { margin-bottom:9px;font-size:15px; }
+.forecast-title b { color:var(--mint); }
+.barline { display:grid;grid-template-columns:1.2em 1fr 4em;gap:5px;align-items:center;font-size:13px;margin:5px 0; }
+.barline span:last-child { font:13px var(--mono);text-align:right; }
+.barline i,.barline b { border-radius:2em;height:7px;background:#0e1e17;display:block; }
+.barline b { background:var(--mint); }
+.forecast:nth-child(2) .barline b { background:var(--lime); }
+.book-foot { padding-top:10px;border-top:1px solid #37483c; margin:13px 0 0; }
+.book-foot span { color:#b3c8ba;font-size:12px; }
+.book-foot button { flex:none; }
+.book-stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--darkpad);padding:13px;border-radius:8px; }
+.book-stats>div { display:grid;gap:4px;text-align:center;align-content:space-between; }
+.book-stats small { color:var(--muted);font-size:12px; }
+.book-stats strong { font-size:21px;color:var(--lime);font-variant-numeric:tabular-nums; }
+.book-point { margin-top:9px;border:1px solid #3f5747;border-radius:8px; }
+.book-point summary { display:grid;align-items:center;grid-template-columns:5.7em 1fr auto auto;gap:8px;cursor:pointer;padding:11px 13px;line-height:1.5;font-size:14px; }
+.book-point summary::after { content:"＋";color:var(--muted); }
+.book-point[open] summary::after { content:"−"; }
+.book-point summary strong { font-variant-numeric:tabular-nums; }
+.book-point summary .gain { color:var(--lime); }
+.book-point summary .loss { color:var(--coral); }
+.book-point small { display:block;color:var(--muted);font-size:12px; }
+.point-body { background:var(--darkpad);border-radius:0 0 8px 8px;padding:5px 13px; }
+.review-row { display:grid;grid-template-columns:4.6em 1fr auto;gap:6px;align-items:center;border-top:1px solid #324538;padding:9px 0;font-size:13px; }
+.review-row>span { color:var(--muted); }
+.review-row strong { font-weight:600; }
+#notebook .review-row button { padding-inline:8px; }
+#notebook .point-end { color:var(--mint);font-size:13px; }
+.branch-layout { display:grid;grid-template-columns:1fr 1.25fr;gap:20px;align-items:center; }
+.branch-grid { display:grid;gap:6px;grid-template-columns:repeat(3,1fr); }
+#notebook .branch-grid button { position:relative;font:700 20px var(--mono);min-height:50px; }
+.branch-grid small { position:absolute;top:3px;right:5px;font:10px system-ui; }
+#notebook .branch-grid .original { border-color:var(--mint); }
+.branch-controls { display:grid;gap:8px;min-width:0; }
+#notebook .run-branch { display:block;width:100%;margin:16px 0 12px;font-size:15px;min-height:44px; }
+#notebook .branch-result h3 { font-size:16px;margin:15px 0;color:var(--lime); }
+.branch-table { width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums; }
+.branch-table th,.branch-table td { padding:8px 6px;border-bottom:1px solid #374d3d;text-align:right; }
+.branch-table th { text-align:left;font-weight:500; }
+.branch-table th:not(:first-child) { text-align:right; }
+.branch-table thead { color:var(--muted); }
+.branch-table tr>:last-child { color:var(--lime); }
+@media (min-width:741px) {
+  #turn-picker { min-height:113px; }
+  .panel .plan-shortcut { margin-top:7px; }
+  .panel .choice { padding-top:6px; }
+  .tune-fields { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (min-width:741px) and (max-width:970px) {
+  .spin-pickers select { font-size:13px;padding-inline:3px; }
+  .practice-strip { padding-inline:9px; }
+  #last-clue { display:none; }
+}
+@media (max-width:740px) {
+  #spin-panel { grid-column:1/-1; }
+  #spin-panel .spin-pickers { display:flex;justify-content:space-between;gap:7px; }
+  .spin-pickers label { flex:1; }
+  .spin-pickers select { min-height:36px; }
+  .spin-tray { margin-top:3px; }
+  .spin-tray button { font-size:13px;min-height:30px; }
+  #turn-picker.is-serving #turn-detail { display:none; }
+  #turn-picker { min-height:84px; }
+  .practice-strip { min-height:45px;padding:5px 9px; }
+  .practice-strip button { font-size:13px;padding:5px 8px; }
+  .practice-strip>.practice-actions { gap:5px; }
+  #open-book span { display:none; }
+  #turn-picker .turn-caption { max-width:78px; }
+  #court-clue { font-size:12px; }
+  #last-clue { display:none; }
+  .panel .choice { padding-top:0; }
+  .serve-pool { grid-column:span 1; }
+  .book-head { padding:14px 15px 9px; }
+  #book-page { padding:15px; }
+  #notebook .book-nav { padding:4px 13px 0; }
+  #notebook .book-nav button { font-size:13px; }
+  #notebook h3 { font-size:16px; }
+  #quiz-history { padding:8px;gap:5px; }
+}
+@media (max-width:540px) {
+  .read-compare { grid-template-columns:1fr; }
+  .book-stats { padding:12px 3px; }
+  .book-stats small { font-size:11px; }
+  .book-stats strong { font-size:17px; }
+  .book-point summary { grid-template-columns:5.6em 1fr auto;gap:4px;font-size:13px;padding:10px; }
+  .book-point summary::after,.book-point[open] summary::after { display:none; }
+  .book-point summary small { font-size:11px; }
+  .point-body { padding:5px 9px; }
+  .review-row { grid-template-columns:4.2em 1fr auto;gap:4px; }
+  #notebook .review-row button { padding:6px;font-size:12px; }
+  .branch-layout { gap:10px;grid-template-columns:1fr 1.07fr; }
+  .branch-grid { gap:4px; }
+  #notebook .branch-grid button { padding:4px;min-height:50px; }
+  .book-field select { font-size:13px;min-height:36px; }
+  .branch-grid small { top:1px;right:2px; }
+}
+@media (max-width:370px) {
+  .practice-strip button { font-size:12px;padding:4px 6px; }
+  .practice-strip { gap:4px; }
+  .turn-options button { padding-inline:4px; }
+  .book-head { padding:12px 10px; }
+  #book-page { padding:11px; }
+  .review-row { grid-template-columns:3.8em 1fr auto;font-size:12px; }
+  .book-point summary { font-size:12px; }
+  .spin-pickers select { font-size:13px; }
+}
+@media (max-height:565px) {
+  #notebook { max-height:95vh; }
+  .book-head { padding:10px 14px; }
+  .book-head small { display:none; }
+}
+@media (prefers-reduced-motion:reduce){ #notebook * { scroll-behavior:auto; } }
+
+/* Short displays keep the real court and a usable action area on screen.
+   Secondary panels remain available immediately below the match. */
+@media (max-width:740px) and (max-height:785px) and (orientation:portrait) {
+  main { display:flex;flex-direction:column;gap:8px;padding-top:7px; }
+  #character { order:2;margin:0; }
+  #tactics { order:3;margin-top:0; }
+  footer { order:4; }
+  .mast-inner { min-height:44px; }
+  .layout { gap:7px; }
+  .scoreboard { min-height:47px; }
+  .score { font-size:28px; }
+  .team-name { font-size:14px; }
+  .meta { display:none; }
+  .court-wrap { aspect-ratio:1.80; }
+  .ticker { min-height:34px;padding-block:4px; }
+  #scout-strip { padding-block:5px;min-height:33px; }
+  .practice-strip { padding-block:3px; }
+  .panel { padding:9px 11px; }
+  .panel-heading { display:none; }
+  .choice span { display:none; }
+  .panel .choice { align-items:center;justify-content:center; }
+  #turn-picker { margin-bottom:5px; }
+  .practice-strip button { min-height:32px; }
+  .spin-tray { font-size:12px; }
+}
+@media (min-width:550px) and (max-height:510px) and (orientation:landscape) {
+  .mast-inner,main { width:calc(100% - 16px); }
+  .mast-inner { min-height:36px; }
+  .brand { font-size:16px; }
+  .brand-mark { transform:rotate(36deg) scale(.70); }
+  .mast .nav-button,#opponent-settings { font-size:12px;min-height:29px;padding:4px 6px; }
+  main { display:flex;flex-direction:column;gap:8px;padding-top:5px; }
+  #character { order:2;margin:0; }
+  #tactics { order:3;margin-top:0; }
+  footer { order:4; }
+  .layout { grid-template-columns:minmax(0,1fr) clamp(232px,35vw,324px);gap:8px; }
+  .scoreboard { min-height:34px; }
+  .score { font-size:23px; }
+  .team-name { font-size:13px; }
+  .meta,.brand span,.plan-shortcut,.panel-heading,.orientation,.net-label,.choice,.key-help,.panel .primary kbd { display:none; }
+  .court-wrap { flex:1;min-height:145px;aspect-ratio:auto; }
+  .court-tag { top:4px;left:6px;font-size:11px;padding:2px 4px; }
+  .ticker { min-height:29px;font-size:12px;padding:3px 8px; }
+  .ticker .rally { font-size:11px; }
+  #scout-strip { min-height:27px;padding:3px 8px;gap:5px;font-size:11px; }
+  .track-link { font-size:11px; }
+  .track-history span { min-width:15px;font-size:10px;line-height:15px; }
+  .practice-strip { min-height:33px;padding:3px 8px; }
+  .practice-strip button { min-height:26px;padding:4px 6px;font-size:12px; }
+  #last-clue { display:none; }
+  .panel { display:flex;flex-direction:column;gap:5px;padding:8px 10px; }
+  .panel .grid { gap:4px;margin:0; }
+  .panel .grid button { height:clamp(30px,9.2vh,40px);min-height:29px;font-size:17px; }
+  #turn-picker { display:block;min-height:79px;margin:0; }
+  #spin-panel .spin-pickers { display:grid;gap:4px; }
+  .spin-pickers label { font-size:11px;gap:1px; }
+  .spin-pickers select { min-height:30px;font-size:13px;padding:2px 3px; }
+  .spin-tray { margin:0; }
+  .spin-tray button { min-height:25px; }
+  #turn-picker.is-serving #turn-detail { display:none; }
+  .turn-caption { flex-direction:row;font-size:12px; }
+  #turn-picker .turn-caption { max-width:none; }
+  .turn-options { margin-top:3px; }
+  .turn-options button { min-height:28px; }
+  #open-book span { display:none; }
+  #turn-detail { margin-top:2px;font-size:11px; }
+  .panel .primary { height:36px;min-height:36px;padding:0 4px;font-size:15px; }
+  .panel .secondary { margin:0;align-self:stretch; }
+  .panel .secondary button { min-height:30px;font-size:12px; }
+}
+@media (min-width:550px) and (max-height:345px) and (orientation:landscape) {
+  .panel { padding-block:5px;gap:3px; }
+  .panel .grid button { height:29px; }
+  .court-wrap { min-height:120px; }
+}

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.zip binary
+*.gz binary
+*.png binary
+*.webp binary
+*.jpg binary
+
+# Preserve the published HTML while keeping the modular sources visible in reviews.
+docs/*.html linguist-generated=true

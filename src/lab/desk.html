@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>九格球台 · 战术实验室｜从预判到出手</title>
+<style>__CSS__</style>
+</head>
+<body>
+<main>
+<header class="mast">
+ <div class="wordmark"><svg width="25" height="25" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="6" fill="currentColor"/><path d="M9 3V23 M17 3V23 M3 9H23 M3 17H23" stroke="#eff3ee" stroke-width="1.1"/><circle cx="20.5" cy="5.5" r="3" fill="#ffd067"/></svg>九格球台<span>战术实验室 02</span></div>
+ <span class="soft offline">交互修订 02 · 离线运行</span>
+</header>
+<aside class="feedback" role="alert" id="startup">交互尚未启动。请用 Edge 或 Chrome 直接打开解压后的 HTML 文件，并允许本地脚本运行。聊天窗口或网盘预览可能只显示静态页面。</aside>
+<nav aria-label="实验选择" class="nav"><button aria-pressed="true" data-page="example">现有玩法 · 预判与复盘</button><button aria-pressed="false" data-page="pilot">试验方案 · 出手前模拟</button></nav>
+<section id="example">
+ <div class="headline">
+  <div class="kicker">第 13 分　/　双方 6 平　/　你的第 7 次发球</div>
+  <h1 id="historyHeading">同一记上旋长球，电脑为什么一挡一拉？</h1>
+  <p>两场都打到 6 平，你都向左、向右各发了三次。两组顺序不同。你在下方，落点左右一律按你的视角。</p>
+ </div>
+ <div class="controls">
+  <fieldset><legend>电脑怎么记</legend><div class="seg" id="read">
+   <button data-v="pattern" aria-pressed="true">也看顺序</button>
+   <button data-v="frequency" aria-pressed="false">只看次数</button>
+   <button data-v="off" aria-pressed="false">关闭记忆</button>
+  </div></fieldset>
+  <fieldset><legend>你这次发到哪</legend><div class="seg" id="zone">
+   <button data-v="1" aria-pressed="false">左侧 1 区</button>
+   <button data-v="3" aria-pressed="true">右侧 3 区</button>
+  </div></fieldset>
+  <fieldset><legend>电脑的主战术</legend><div class="seg" id="tempo">
+   <button data-v="early" aria-pressed="true">抢前三板</button>
+   <button data-v="rally" aria-pressed="false">稳打相持</button>
+  </div></fieldset>
+  <label class="selector">随机样本<select id="sample"><option value="7">第 1 组</option><option value="1">第 2 组</option><option value="8">第 3 组</option></select></label>
+ </div>
+ <div class="feedback" role="status" id="feedback" aria-atomic="true"></div>
+ <div class="duo" id="pair" aria-live="polite"></div>
+ <div class="take" id="explain" aria-live="polite"></div>
+ <details>
+  <summary>电脑怎么从预判走到这一拍？</summary>
+  <div class="details" id="mechanism"></div>
+ </details>
+ <section class="review">
+  <div class="title-row">
+   <div><div class="kicker">同一分的另一种打法</div><h2>换条线，赢下这一分的机会会变吗？</h2></div>
+   <button id="reroll" class="primary">两场各复算 4,096 对</button>
+  </div>
+  <p>每场都回到发球前，分别试发 1 区和 3 区。同一对共用随机起点，后续我方按预案回 5 区。电脑根据各自的来球重新选招。</p>
+  <div class="progress" hidden id="rbar"><span></span></div>
+  <div id="replay" role="status"></div>
+ </section>
+ <button class="jump" data-goto="pilot">如果把模拟放到出手之前，会怎样？　→</button>
+</section>
+<section id="pilot" hidden>
+ <div class="headline">
+  <div class="kicker">独立试验　/　双方 1 平　/　程序代替玩家接发</div>
+  <h1>预案想抢攻，这一球还要拉吗？</h1>
+  <p>这次让程序在你这一侧先试打，再出手。双方右手。电脑在中线用反手发弱上旋长球，落在你右侧底线 9 区。你准备用正手拉起。选完自动试打，只有点击执行才记这一分。</p>
+ </div>
+ <div class="controls">
+  <fieldset><legend>发球前你的站位</legend><div class="seg" id="guard">
+   <button data-v="-1" aria-pressed="false">偏左</button>
+   <button data-v="0" aria-pressed="true">居中</button>
+   <button data-v="1" aria-pressed="false">偏右</button>
+  </div></fieldset>
+  <fieldset><legend>计划回到对方哪一格</legend><div class="seg" id="aim">
+   <button data-v="3" aria-pressed="true">右侧底线 3 区</button>
+   <button data-v="5" aria-pressed="false">中路 5 区</button>
+  </div></fieldset>
+ </div>
+ <div class="feedback" role="status" id="pilotFeedback" aria-atomic="true"></div>
+ <div class="steps">
+  <section class="step">
+   <div class="tag">第一层　·　筛选</div>
+   <div><h2>哪些动作能用？</h2><div id="legals"></div></div>
+  </section>
+  <section class="step">
+   <div class="tag second">第二层　·　试打</div>
+   <div><div class="title-row"><h2>哪种回球更容易赢下这一分？</h2><button class="primary" id="evaluate">每种复算 2,048 次</button></div>
+    <p>三个动作使用相同的随机起点。只改变接发动作，之后我方按预案打 5 区。比分停在 1 平。</p>
+    <div class="progress" hidden id="tbar"><span></span></div>
+    <div id="estimates" role="status"></div>
+   </div>
+  </section>
+  <section class="step">
+   <div class="tag">第一层　·　执行</div>
+   <div><div class="title-row"><h2>保留预案还是换招？</h2><button id="playone" class="primary" disabled>执行这一分</button></div>
+   <p>本试验约定，候选动作的模拟得分率比原预案高至少 2 个百分点才换招。这个门槛只用于演示，未经调优。</p>
+   <div id="suggest" role="status"></div><div id="played" role="status"></div>
+   </div>
+  </section>
+ </div>
+ <details><summary>为什么这项试验要把模拟和实打分开？</summary>
+  <div class="details">
+   <p>出手前，程序在独立副本中取得接发快照。只用快照和新随机数试算，不读取本次实打会发生的结果。切换站位或目标会自动重新试算。试算完成后，主局再检查是否仍轮到我方，以及所选动作是否合法。</p>
+   <p>一次试算比较 3 个动作，每种 2,048 次，共 6,144 次。只有点击执行后那一分进入主局。更换站位或落点会重建这个 1 平的局面。</p>
+   <p>这是为说明设计而做的原型，控制的是玩家一侧。原练习版电脑仍按规则回球。两边的数值和动作逻辑有差异，这里的效果不能直接推给电脑一侧。</p>
+  </div>
+ </details>
+ <button class="jump" data-goto="example">←　回到发球预判</button>
+</section>
+<footer><b>实验范围</b>　以《九格球台 · 算球练习》为基础。标准球员，关闭主战术复盘以隔离其他调整。所有比分与概率均来自游戏内推演，未使用真人对局或大模型。<span id="health"></span></footer>
+</main>
+<script>__CORE__</script>
+<script>__DESK__</script>
+</body></html>

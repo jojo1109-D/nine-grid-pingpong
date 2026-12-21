@@ -1,0 +1,482 @@
+{
+  "seed": 9,
+  "a": [
+    {
+      "position": -1,
+      "target": 1,
+      "raw": [
+        [
+          1020,
+          392,
+          502
+        ],
+        [
+          978,
+          522,
+          512
+        ],
+        [
+          828,
+          841,
+          459
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1020,
+          "net": 263,
+          "out": 129,
+          "instant": 502
+        },
+        {
+          "action": "drive",
+          "won": 978,
+          "net": 372,
+          "out": 150,
+          "instant": 512
+        },
+        {
+          "action": "loop",
+          "won": 828,
+          "net": 647,
+          "out": 194,
+          "instant": 459
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.09375,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": -1,
+      "target": 3,
+      "raw": [
+        [
+          996,
+          392,
+          475
+        ],
+        [
+          945,
+          522,
+          496
+        ],
+        [
+          783,
+          841,
+          444
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 996,
+          "net": 263,
+          "out": 129,
+          "instant": 475
+        },
+        {
+          "action": "drive",
+          "won": 945,
+          "net": 372,
+          "out": 150,
+          "instant": 496
+        },
+        {
+          "action": "loop",
+          "won": 783,
+          "net": 647,
+          "out": 194,
+          "instant": 444
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.10400390625,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": -1,
+      "target": 5,
+      "raw": [
+        [
+          1160,
+          62,
+          337
+        ],
+        [
+          1182,
+          99,
+          406
+        ],
+        [
+          1132,
+          237,
+          470
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1160,
+          "net": 62,
+          "out": 0,
+          "instant": 337
+        },
+        {
+          "action": "drive",
+          "won": 1182,
+          "net": 99,
+          "out": 0,
+          "instant": 406
+        },
+        {
+          "action": "loop",
+          "won": 1132,
+          "net": 237,
+          "out": 0,
+          "instant": 470
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "drive",
+        "best": "drive",
+        "gap": 0.0244140625,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 0,
+      "target": 1,
+      "raw": [
+        [
+          1124,
+          223,
+          546
+        ],
+        [
+          1103,
+          310,
+          565
+        ],
+        [
+          990,
+          588,
+          550
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1124,
+          "net": 132,
+          "out": 91,
+          "instant": 546
+        },
+        {
+          "action": "drive",
+          "won": 1103,
+          "net": 226,
+          "out": 84,
+          "instant": 565
+        },
+        {
+          "action": "loop",
+          "won": 990,
+          "net": 438,
+          "out": 150,
+          "instant": 550
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.0654296875,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 0,
+      "target": 3,
+      "raw": [
+        [
+          1100,
+          223,
+          517
+        ],
+        [
+          1062,
+          310,
+          548
+        ],
+        [
+          933,
+          588,
+          531
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1100,
+          "net": 132,
+          "out": 91,
+          "instant": 517
+        },
+        {
+          "action": "drive",
+          "won": 1062,
+          "net": 226,
+          "out": 84,
+          "instant": 548
+        },
+        {
+          "action": "loop",
+          "won": 933,
+          "net": 438,
+          "out": 150,
+          "instant": 531
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.08154296875,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 0,
+      "target": 5,
+      "raw": [
+        [
+          1167,
+          54,
+          341
+        ],
+        [
+          1184,
+          95,
+          406
+        ],
+        [
+          1145,
+          210,
+          476
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1167,
+          "net": 54,
+          "out": 0,
+          "instant": 341
+        },
+        {
+          "action": "drive",
+          "won": 1184,
+          "net": 95,
+          "out": 0,
+          "instant": 406
+        },
+        {
+          "action": "loop",
+          "won": 1145,
+          "net": 210,
+          "out": 0,
+          "instant": 476
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "loop",
+        "best": "drive",
+        "gap": 0.01904296875,
+        "revised": false,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 1,
+      "target": 1,
+      "raw": [
+        [
+          1194,
+          115,
+          581
+        ],
+        [
+          1176,
+          200,
+          606
+        ],
+        [
+          1112,
+          391,
+          610
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1194,
+          "net": 73,
+          "out": 42,
+          "instant": 581
+        },
+        {
+          "action": "drive",
+          "won": 1176,
+          "net": 136,
+          "out": 64,
+          "instant": 606
+        },
+        {
+          "action": "loop",
+          "won": 1112,
+          "net": 305,
+          "out": 86,
+          "instant": 610
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.0400390625,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 1,
+      "target": 3,
+      "raw": [
+        [
+          1168,
+          115,
+          550
+        ],
+        [
+          1136,
+          200,
+          587
+        ],
+        [
+          1046,
+          391,
+          588
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1168,
+          "net": 73,
+          "out": 42,
+          "instant": 550
+        },
+        {
+          "action": "drive",
+          "won": 1136,
+          "net": 136,
+          "out": 64,
+          "instant": 587
+        },
+        {
+          "action": "loop",
+          "won": 1046,
+          "net": 305,
+          "out": 86,
+          "instant": 588
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.0595703125,
+        "revised": true,
+        "count": 2048
+      },
+      "played": "cpu"
+    },
+    {
+      "position": 1,
+      "target": 5,
+      "raw": [
+        [
+          1172,
+          46,
+          342
+        ],
+        [
+          1190,
+          88,
+          410
+        ],
+        [
+          1166,
+          174,
+          487
+        ]
+      ],
+      "stats": [
+        {
+          "action": "block",
+          "won": 1172,
+          "net": 46,
+          "out": 0,
+          "instant": 342
+        },
+        {
+          "action": "drive",
+          "won": 1190,
+          "net": 88,
+          "out": 0,
+          "instant": 410
+        },
+        {
+          "action": "loop",
+          "won": 1166,
+          "net": 174,
+          "out": 0,
+          "instant": 487
+        }
+      ],
+      "p": {
+        "fallback": "loop",
+        "action": "loop",
+        "best": "drive",
+        "gap": 0.01171875,
+        "revised": false,
+        "count": 2048
+      },
+      "played": "cpu"
+    }
+  ]
+}

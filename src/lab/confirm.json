@@ -1,0 +1,264 @@
+{
+  "n": 16384,
+  "seed": 391019,
+  "rows": [
+    {
+      "position": -1,
+      "target": 3,
+      "action": "block",
+      "gap": 0.10400390625,
+      "score": [
+        8177,
+        7883,
+        6605
+      ],
+      "selectedOverPlan": 0.095947265625,
+      "newRule": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.095947265625,
+        "revised": true,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 8177,
+          "net": 2146,
+          "out": 1053,
+          "instant": 3827
+        },
+        {
+          "action": "drive",
+          "won": 7883,
+          "net": 3050,
+          "out": 1002,
+          "instant": 4031
+        },
+        {
+          "action": "loop",
+          "won": 6605,
+          "net": 5041,
+          "out": 1417,
+          "instant": 3712
+        }
+      ]
+    },
+    {
+      "position": -1,
+      "target": 5,
+      "action": "drive",
+      "gap": 0.0244140625,
+      "score": [
+        9315,
+        9373,
+        9075
+      ],
+      "selectedOverPlan": 0.0181884765625,
+      "newRule": {
+        "fallback": "loop",
+        "action": "loop",
+        "best": "drive",
+        "gap": 0.0181884765625,
+        "revised": false,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 9315,
+          "net": 429,
+          "out": 0,
+          "instant": 2808
+        },
+        {
+          "action": "drive",
+          "won": 9373,
+          "net": 896,
+          "out": 0,
+          "instant": 3289
+        },
+        {
+          "action": "loop",
+          "won": 9075,
+          "net": 1926,
+          "out": 0,
+          "instant": 3796
+        }
+      ]
+    },
+    {
+      "position": 0,
+      "target": 3,
+      "action": "block",
+      "gap": 0.08154296875,
+      "score": [
+        9003,
+        8834,
+        7831
+      ],
+      "selectedOverPlan": 0.071533203125,
+      "newRule": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.071533203125,
+        "revised": true,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 9003,
+          "net": 1116,
+          "out": 716,
+          "instant": 4195
+        },
+        {
+          "action": "drive",
+          "won": 8834,
+          "net": 1843,
+          "out": 715,
+          "instant": 4506
+        },
+        {
+          "action": "loop",
+          "won": 7831,
+          "net": 3543,
+          "out": 1081,
+          "instant": 4416
+        }
+      ]
+    },
+    {
+      "position": 0,
+      "target": 5,
+      "action": "loop",
+      "gap": 0.01904296875,
+      "score": [
+        9364,
+        9446,
+        9223
+      ],
+      "selectedOverPlan": 0,
+      "newRule": {
+        "fallback": "loop",
+        "action": "loop",
+        "best": "drive",
+        "gap": 0.01361083984375,
+        "revised": false,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 9364,
+          "net": 346,
+          "out": 0,
+          "instant": 2817
+        },
+        {
+          "action": "drive",
+          "won": 9446,
+          "net": 764,
+          "out": 0,
+          "instant": 3316
+        },
+        {
+          "action": "loop",
+          "won": 9223,
+          "net": 1678,
+          "out": 0,
+          "instant": 3860
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "target": 3,
+      "action": "block",
+      "gap": 0.0595703125,
+      "score": [
+        9547,
+        9447,
+        8811
+      ],
+      "selectedOverPlan": 0.044921875,
+      "newRule": {
+        "fallback": "loop",
+        "action": "block",
+        "best": "block",
+        "gap": 0.044921875,
+        "revised": true,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 9547,
+          "net": 489,
+          "out": 484,
+          "instant": 4453
+        },
+        {
+          "action": "drive",
+          "won": 9447,
+          "net": 1153,
+          "out": 442,
+          "instant": 4820
+        },
+        {
+          "action": "loop",
+          "won": 8811,
+          "net": 2502,
+          "out": 686,
+          "instant": 4965
+        }
+      ]
+    },
+    {
+      "position": 1,
+      "target": 5,
+      "action": "loop",
+      "gap": 0.01171875,
+      "score": [
+        9413,
+        9536,
+        9403
+      ],
+      "selectedOverPlan": 0,
+      "newRule": {
+        "fallback": "loop",
+        "action": "loop",
+        "best": "drive",
+        "gap": 0.00811767578125,
+        "revised": false,
+        "count": 16384
+      },
+      "otherStats": [
+        {
+          "action": "block",
+          "won": 9413,
+          "net": 264,
+          "out": 0,
+          "instant": 2837
+        },
+        {
+          "action": "drive",
+          "won": 9536,
+          "net": 610,
+          "out": 0,
+          "instant": 3346
+        },
+        {
+          "action": "loop",
+          "won": 9403,
+          "net": 1403,
+          "out": 0,
+          "instant": 3933
+        }
+      ]
+    }
+  ]
+}

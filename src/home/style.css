@@ -1,0 +1,127 @@
+:root {
+  --night:#10241e; --white:#f7f8ee; --lime:#caff72; --mist:#b4c8be;
+  --paper:#f2f3e9; --ink:#102d25; --green:#176952; --coral:#ff915e;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--white); background:var(--night); font-synthesis:weight;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body,figure,h1,h2,h3,p{margin:0}
+body{background:radial-gradient(ellipse at 70% 210px,#1b3d32,transparent 50%)}
+a,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid #e47d41;outline-offset:4px}
+a:hover{color:var(--lime)}
+[hidden]{display:none!important}
+.skip{position:absolute;z-index:50;top:-100px;left:10px;padding:12px;background:var(--night)}
+.skip:focus{top:12px}
+.wrap{width:min(1192px,89%);margin:0 auto}
+.top,.brand,nav,.eyebrow,.buttons,.buttons a,.answers,.switches,footer,.result,.routes h2{display:flex;align-items:center}
+.top{justify-content:space-between;min-height:83px;border-bottom:1px solid #50706380}
+.brand{gap:12px;font-size:25px;line-height:1;font-weight:850;letter-spacing:.035em}
+nav{gap:clamp(24px,3.6vw,55px);font-size:15px;color:#dde9df;font-weight:560}
+nav a,footer a{padding:14px 0}
+.hero{display:grid;align-items:center;grid-template-columns:45% 55%;position:relative;padding:46px 0 51px}
+.intro{position:relative;z-index:1;padding:10px 0}
+.eyebrow{gap:12px;font-size:15px;font-weight:640;color:#c7dbcf;letter-spacing:.06em}
+.eyebrow span{font:650 14px/1.36 Consolas,ui-monospace,monospace;letter-spacing:.04em;border:1px solid #577457;border-radius:6px;padding:3px 8px;color:var(--lime)}
+h1{font-size:clamp(52px,5.8vw,79px);line-height:1.17;margin:22px 0 20px;letter-spacing:-.035em;font-weight:900;white-space:nowrap}
+h1 span{color:var(--lime)}
+.summary{font-size:clamp(15px,1.34vw,18px);line-height:1.85;color:#d2e0d7;max-width:min(24em,98%);text-wrap:pretty}
+.buttons{gap:14px;margin:31px 0 13px}
+.buttons a{min-height:54px;justify-content:center;gap:11px;font-weight:700;border-radius:10px;white-space:nowrap}
+.primary{background:var(--lime);color:#14301f;padding:0 28px;font-size:18px}
+.primary svg{transition:transform .2s}
+.primary:hover{color:var(--night);background:#dbff99}
+.primary:hover svg{transform:translateX(3px)}
+.download{border:1px solid #6e877a;padding:0 22px;font-size:16px}
+.download:hover{border-color:var(--lime)}
+.file-tip{font-size:13px;color:var(--mist);line-height:1.65}
+.art{width:109%;margin-left:-5%;user-select:none;pointer-events:none}
+.art svg{width:100%;height:auto;display:block;overflow:visible}
+.warmup{background:var(--paper);color:var(--ink)}
+.exercise{display:grid;grid-template-columns:44% 48%;justify-content:space-between;gap:28px 4%;padding:55px 0 60px}
+.warmup .eyebrow{color:var(--green);font-size:14px}
+.warmup .eyebrow span{color:var(--white);border:0;background:var(--green);font-size:15px}
+.question h2{margin:17px 0 11px;font-size:clamp(24px,2.5vw,34px);line-height:1.32;letter-spacing:-.023em}
+.question p,.routes p{font-size:16px;line-height:1.85;text-wrap:pretty}
+.question p{color:#40564d;max-width:30em}
+.answers{gap:11px;margin-top:24px}
+.answers button,.switches button{border:1px solid #879f8e;background:#fffdf630;border-radius:8px;color:var(--ink);padding:0 18px;font-weight:650;min-height:45px;white-space:nowrap}
+.answers button:hover,.switches button:hover{background:#e1edda}
+.answers button:active,.switches button[aria-pressed="true"]{background:var(--ink);color:var(--white);border-color:var(--ink)}
+#after{margin-top:19px;padding-top:15px;border-top:1px solid #c9d4c6}
+#after h3{color:#0d674f;margin-bottom:4px;font-size:20px}
+#after h3:focus{outline:0}
+.again{background:transparent;border:0;padding:10px 1px;min-height:44px;font-weight:700;color:var(--green)}
+.again:hover{text-decoration:underline}
+.history{min-width:0}
+.legend,.line{display:grid;grid-template-columns:10% 1fr 14%;align-items:center;text-align:center}
+.legend{font-size:13px;color:#506859;line-height:25px;margin-bottom:4px}
+.row{padding:14px 0;border-bottom:1px solid #cad4c8}
+.line strong{font:900 24px/1 ui-monospace,Consolas,monospace}
+.balls{display:flex;justify-content:space-around;position:relative;border-left:1px solid #cad4c8;border-right:1px dashed #9aae9e;padding:0 3%;gap:4px}
+.balls i,.line em{font-style:normal;display:grid;place-items:center;aspect-ratio:1;width:clamp(31px,3vw,41px);border-radius:50%;font-size:16px;font-weight:700}
+.balls i{color:#164836;background:#d5e5d9}
+.balls i.r{color:#f5faf3;background:#276952}
+.line em{justify-self:center;background:#ff976b;color:#421b0a;box-shadow:0 0 0 3px var(--paper),0 0 0 4px #dc754b88}
+.result{font-size:14px;justify-content:space-between;color:#32594a;margin:11px 4% 0 12%;gap:8px;flex-wrap:wrap}
+.result b{font-size:15px;color:#115640}
+.result b[data-attack="yes"]{color:#a13c16}
+.tip{margin-top:16px;line-height:1.65;font-size:14px;color:#435f51}
+.tip.small{font-size:12px;color:#53675c;margin-top:6px}
+#adjust{margin-top:17px}
+.switches{gap:9px;font-size:14px;margin-top:8px}
+.switches span{min-width:45px;color:#466054}
+.switches button{min-height:39px;padding:0 14px}
+.routes{display:grid;grid-template-columns:1fr 1fr;padding:53px 0 49px}
+.routes a{padding-right:12%;display:block}
+.routes a+a{border-left:1px solid #385748;padding:0 1% 0 12%}
+.kicker{color:#aeccbd;font-size:14px;letter-spacing:.06em}
+.routes h2{font-weight:720;font-size:28px;justify-content:space-between;margin:9px 0 11px}
+.routes h2 span{color:var(--lime);font-weight:400}
+.routes p{color:#bfd1c6}
+footer{min-height:74px;border-top:1px solid #345045;color:var(--mist);font-size:13px;justify-content:space-between}
+@media(max-width:1020px){
+  .wrap{width:91%}.hero{padding:39px 0 43px}.art{width:105%;margin-left:-3%}
+  .buttons a{padding:0 17px;gap:8px}.buttons{gap:10px}.exercise{grid-template-columns:46% 50%;padding:42px 0}
+  .answers button,.switches button{padding:0 12px}.answers{gap:8px}.question p,.routes p{font-size:15px}
+}
+@media(max-width:810px){
+  .wrap{width:89%}.top{min-height:70px}.brand{font-size:22px;gap:9px}.brand svg{width:28px}
+  nav{gap:22px;font-size:14px}
+  .hero{grid-template-columns:1fr;padding:39px 0 22px}
+  .intro{padding:0}.eyebrow{font-size:14px}
+  h1{font-size:clamp(46px,9.8vw,64px);line-height:1.19;margin:17px 0}
+  .summary{font-size:16px;line-height:1.68;max-width:32em}
+  .art{width:min(96%,490px);margin:-4px auto 0}
+  .buttons{margin:23px 0 10px}.buttons a{padding:0 22px;min-height:50px}
+  .exercise{grid-template-columns:1fr;gap:20px;padding:38px 0}
+  .question{display:contents}.question .eyebrow{grid-row:1}.question h2{grid-row:2;margin:-8px 0;font-size:clamp(22px,5.6vw,31px)}
+  .question>p{grid-row:3}.history{grid-row:4}.answers,#after{grid-row:5;margin-top:0}
+  .answers button{flex:1;padding:0 10px}.balls i,.line em{width:clamp(30px,8vw,41px)}
+  .routes{padding:12px 0;grid-template-columns:1fr}.routes a,.routes a+a{padding:25px 0}
+  .routes a+a{border:0;border-top:1px solid #385748}.routes h2{font-size:24px}
+  footer{font-size:12px}
+}
+@media(max-width:520px){
+  .top{min-height:64px}.brand{font-size:20px}.brand svg{width:25px}nav{gap:17px;font-size:13px}
+  .quiz-link{display:none}.hero{padding-top:29px}
+  .intro .eyebrow{font-size:13px}.eyebrow span{font-size:13px}
+  h1{font-size:clamp(41px,11.3vw,57px);letter-spacing:-.045em}
+  .summary{font-size:15px}.buttons a{flex:1;padding:0 10px;font-size:16px}
+  .download{font-size:15px!important}
+  .art{width:102%;margin:7px auto 0 -1%}.file-tip{font-size:12px}
+  .balls{padding:0 2%;gap:3px}.balls i,.line em{width:clamp(26px,7.85vw,40px);font-size:14px}
+  .line strong{font-size:20px}.legend{font-size:12px}.row{padding:12px 0}
+  .answers button,.switches button{font-size:14px;padding:0 8px;min-height:44px}
+  .switches{gap:6px}.switches span{min-width:35px}
+  footer{flex-wrap:wrap;gap:3px;padding:14px 0}
+}
+@media(max-width:365px){
+  nav{gap:11px;font-size:12px}.brand{font-size:18px;gap:6px}.brand svg{width:23px}
+  .buttons a{font-size:14px!important;padding:0 7px}.hero{padding-top:22px}
+  .answers button,.switches button{padding:0 6px;font-size:13px}.switches{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}

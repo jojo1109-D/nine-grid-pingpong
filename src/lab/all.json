@@ -1,0 +1,770 @@
+[
+  {
+    "mode": "pattern",
+    "tempo": "early",
+    "hist": "131313",
+    "x0": 0.44,
+    "left": 2604,
+    "right": 2707,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.5937853256369289,
+        "after": -0.015000000000000006,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.5098213410297378,
+        "after": 0.060000000000000005,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6327074267422013,
+        "after": -0.015000000000000006,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.4708992399244654,
+        "after": 0.060000000000000005,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0.027833333333333335,
+        "press": 0.6029306694925926,
+        "after": -0.060000000000000005,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.5006759971740741,
+        "after": 0.060000000000000005,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "pattern",
+    "tempo": "early",
+    "hist": "111333",
+    "x0": 0.56,
+    "left": 2795,
+    "right": 2527,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "loop",
+        "read": 0.05116666666666667,
+        "press": 0.4324519923035955,
+        "after": 0.075,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6711546743630711,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "loop",
+        "read": 0.05116666666666667,
+        "press": 0.4713740934088678,
+        "after": 0.075,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6322325732577988,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "loop",
+        "read": 0.05116666666666667,
+        "press": 0.44159733615925917,
+        "after": 0.075,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0.027833333333333335,
+        "press": 0.6620093305074074,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "pattern",
+    "tempo": "rally",
+    "hist": "131313",
+    "x0": 0.44,
+    "left": 2597,
+    "right": 2719,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.5937853256369289,
+        "after": -0.015000000000000006,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.5098213410297378,
+        "after": 0.060000000000000005,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6327074267422013,
+        "after": -0.015000000000000006,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.4708992399244654,
+        "after": 0.060000000000000005,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0.027833333333333335,
+        "press": 0.6029306694925926,
+        "after": -0.060000000000000005,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.5006759971740741,
+        "after": 0.060000000000000005,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "pattern",
+    "tempo": "rally",
+    "hist": "111333",
+    "x0": 0.56,
+    "left": 2772,
+    "right": 2508,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.4324519923035955,
+        "after": 0.075,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6711546743630711,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.4713740934088678,
+        "after": 0.075,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.027833333333333335,
+        "press": 0.6322325732577988,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "block",
+        "read": 0.05116666666666667,
+        "press": 0.44159733615925917,
+        "after": 0.075,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0.027833333333333335,
+        "press": 0.6620093305074074,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "frequency",
+    "tempo": "early",
+    "hist": "131313",
+    "x0": 0.5,
+    "left": 2699,
+    "right": 2616,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "loop",
+        "read": 0.03950000000000001,
+        "press": 0.5131186589702623,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5904880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5520407600755346,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5515659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "loop",
+        "read": 0.03950000000000001,
+        "press": 0.522264002825926,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "out",
+        "read": 0.03950000000000001,
+        "press": 0.5813426638407408,
+        "after": 0,
+        "winner": "cpu"
+      }
+    ]
+  },
+  {
+    "mode": "frequency",
+    "tempo": "early",
+    "hist": "111333",
+    "x0": 0.5,
+    "left": 2699,
+    "right": 2616,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "loop",
+        "read": 0.03950000000000001,
+        "press": 0.5131186589702623,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5904880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5520407600755346,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5515659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "loop",
+        "read": 0.03950000000000001,
+        "press": 0.522264002825926,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "out",
+        "read": 0.03950000000000001,
+        "press": 0.5813426638407408,
+        "after": 0,
+        "winner": "cpu"
+      }
+    ]
+  },
+  {
+    "mode": "frequency",
+    "tempo": "rally",
+    "hist": "131313",
+    "x0": 0.5,
+    "left": 2687,
+    "right": 2605,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5131186589702623,
+        "after": 0.03,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5904880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5520407600755346,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5515659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.522264002825926,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "out",
+        "read": 0.03950000000000001,
+        "press": 0.5813426638407408,
+        "after": 0,
+        "winner": "cpu"
+      }
+    ]
+  },
+  {
+    "mode": "frequency",
+    "tempo": "rally",
+    "hist": "111333",
+    "x0": 0.5,
+    "left": 2687,
+    "right": 2605,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5131186589702623,
+        "after": 0.03,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5904880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5520407600755346,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.5515659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "block",
+        "read": 0.03950000000000001,
+        "press": 0.522264002825926,
+        "after": 0.03,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "out",
+        "read": 0.03950000000000001,
+        "press": 0.5813426638407408,
+        "after": 0,
+        "winner": "cpu"
+      }
+    ]
+  },
+  {
+    "mode": "off",
+    "tempo": "early",
+    "hist": "131313",
+    "x0": 0.5,
+    "left": 2782,
+    "right": 2699,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.5526186589702623,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.6299880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5915407600755346,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5910659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0,
+        "press": 0.561764002825926,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0,
+        "press": 0.6208426638407408,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "off",
+    "tempo": "early",
+    "hist": "111333",
+    "x0": 0.5,
+    "left": 2782,
+    "right": 2699,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.5526186589702623,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.6299880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5915407600755346,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5910659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0,
+        "press": 0.561764002825926,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0,
+        "press": 0.6208426638407408,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "off",
+    "tempo": "rally",
+    "hist": "131313",
+    "x0": 0.5,
+    "left": 2765,
+    "right": 2708,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.5526186589702623,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.6299880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5915407600755346,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5910659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0,
+        "press": 0.561764002825926,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0,
+        "press": 0.6208426638407408,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  },
+  {
+    "mode": "off",
+    "tempo": "rally",
+    "hist": "111333",
+    "x0": 0.5,
+    "left": 2765,
+    "right": 2708,
+    "cases": [
+      {
+        "zone": 3,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.5526186589702623,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 1,
+        "seed": 7,
+        "action": "block",
+        "read": 0,
+        "press": 0.6299880076964045,
+        "after": 0,
+        "winner": "player"
+      },
+      {
+        "zone": 3,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5915407600755346,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 1,
+        "action": "block",
+        "read": 0,
+        "press": 0.5910659065911321,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 3,
+        "seed": 8,
+        "action": "out",
+        "read": 0,
+        "press": 0.561764002825926,
+        "after": 0,
+        "winner": "cpu"
+      },
+      {
+        "zone": 1,
+        "seed": 8,
+        "action": "ace",
+        "read": 0,
+        "press": 0.6208426638407408,
+        "after": 0,
+        "winner": "player"
+      }
+    ]
+  }
+]

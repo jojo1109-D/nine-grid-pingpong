@@ -1,0 +1,95 @@
+<svg viewBox="0 0 730 516" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="field" x1=".15" y1=".8" x2=".8" y2=".12">
+      <stop stop-color="#196951"/><stop offset=".55" stop-color="#237d64"/><stop offset="1" stop-color="#35a481"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#254940"/><stop offset="1" stop-color="#092b26"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx=".3" cy=".21" r=".84">
+      <stop stop-color="white"/><stop offset=".58" stop-color="#fffef0"/>
+      <stop offset=".85" stop-color="#dedfcb"/><stop offset="1" stop-color="#a7b5a7"/>
+    </radialGradient>
+    <linearGradient id="rubber" x1=".2" y1="0" x2=".67" y2="1">
+      <stop stop-color="#ffad72"/><stop offset=".33" stop-color="#ff8453"/><stop offset="1" stop-color="#d74d2c"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1=".05" y1=".9" x2=".85" y2=".18">
+      <stop stop-color="#e9a560"/><stop offset=".42" stop-color="#ffdfa6"/><stop offset="1" stop-color="#bf7248"/>
+    </linearGradient>
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="skewY(16)">
+      <path d="M.7 0V7M0 .7H7" stroke="#b4d2b7" stroke-opacity=".68" stroke-width=".9"/>
+    </pattern>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle r=".9" cx="2" cy="2" fill="#7a280e" opacity=".25"/>
+    </pattern>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle r="1.25" cx="4" cy="4" fill="#a8daa1" opacity=".20"/>
+    </pattern>
+    <filter id="cast" x="-50%" y="-60%" width="200%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="soft" x="-70%" y="-90%" width="240%" height="280%"><feGaussianBlur stdDeviation="4.5"/></filter>
+  </defs>
+  <!-- Court depth, legs and fascia -->
+  <path d="M26 32H192V169H26ZM577 319H711V451H577Z" fill="url(#dots)"/>
+  <path d="M48 367L419 506 684 171 326 134Z" fill="#05120d" opacity=".58" filter="url(#cast)"/>
+  <g stroke="#081e18" stroke-linejoin="round" stroke-width="3" fill="url(#edge)">
+    <path d="M75 319L104 329V389L91 398L73 391Z"/>
+    <path d="M384 424L413 436V499L399 506L382 500Z"/>
+    <path d="M596 195L619 185V271L606 284L596 280Z"/>
+    <path d="M33 303L420 448V472L33 324Z"/>
+    <path d="M420 448L660 126V147L420 472Z" fill="#14745c"/>
+  </g>
+  <path d="M77 332V388M386 451V499M600 244V273" stroke="#407661" stroke-width="4"/>
+  <path d="M52 319L396 449" stroke="#597e69" stroke-width="2" opacity=".6"/>
+  <path d="M325 54L660 126L420 448L33 303Z" fill="url(#field)" stroke="#dbf8db" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M190 168L551 272L420 448L33 303Z" fill="#07564f" opacity=".35"/>
+  <path d="M371 220L226 376" stroke="#e3f9d8" stroke-width="3.5"/>
+  <path d="M548.33 102L660 126L628 169L513.33 142.33Z" fill="#d0ff7f"/>
+  <g stroke="#f1fff0" stroke-width="2" stroke-dasharray="6 5" opacity=".85">
+    <path d="M284 89L628 169M239 127L593 215M436.67 78L310.33 202.67M548.33 102L430.67 237.33"/>
+    <path d="M190 168L551 272"/>
+  </g>
+  <g fill="#dcffde" font-size="23" font-family="Consolas,monospace" text-anchor="middle" font-weight="700">
+    <text transform="translate(359,90) matrix(1 .22 -.65 .75 0 0)">1</text>
+    <text transform="translate(471,115) matrix(1 .22 -.65 .75 0 0)">2</text>
+    <text fill="#133922" font-size="27" transform="translate(586,142) matrix(1 .22 -.62 .75 0 0)">3</text>
+    <text transform="translate(317,127) matrix(1 .24 -.64 .79 0 0)">4</text>
+    <text transform="translate(435,155) matrix(1 .24 -.64 .79 0 0)">5</text>
+    <text transform="translate(551,183) matrix(1 .24 -.64 .79 0 0)">6</text>
+    <text transform="translate(272,164) matrix(1 .26 -.66 .82 0 0)">7</text>
+    <text transform="translate(391,194) matrix(1 .26 -.66 .82 0 0)">8</text>
+    <text transform="translate(510,222) matrix(1 .26 -.66 .82 0 0)">9</text>
+  </g>
+  <!-- Net -->
+  <path d="M189 168L553 272L566 291L170 174Z" fill="#11291e" opacity=".28"/>
+  <path d="M174 141L568 252V278L174 164Z" fill="#0d3029" fill-opacity=".86"/>
+  <path d="M174 141L568 252V278L174 164Z" fill="url(#mesh)"/>
+  <path d="M174 141L568 252" stroke="#f6ffe3" stroke-width="5"/>
+  <path d="M174 164L568 278" stroke="#c3e6cc" stroke-width="1.8"/>
+  <path d="M174 139V173M568 251V288" stroke="#081d17" stroke-width="11" stroke-linecap="round"/>
+  <path d="M171 139V168M565 251V283" stroke="#769581" stroke-width="3"/>
+  <path d="M164 167L183 172V182L164 176ZM555 277L578 283V295L555 288Z" fill="#152b22" stroke="#567a68" stroke-width="1.5"/>
+  <!-- Rising trajectory and landing mark -->
+  <ellipse cx="185" cy="300" rx="39" ry="14" transform="rotate(16 185 300)" stroke="#cffc80" stroke-width="2" opacity=".48"/>
+  <ellipse cx="185" cy="300" rx="19" ry="6.7" transform="rotate(16 185 300)" fill="#cffc80" opacity=".82"/>
+  <path d="M185 300Q239 -75 616 134" stroke="#f9ffe6" stroke-width="3.7" stroke-dasharray="9 10" stroke-linecap="round"/>
+  <path d="M244 145L269 115M256 150L272 127M241 132L259 113" stroke="#f3ffcf" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="618" cy="135" rx="15" ry="6" transform="rotate(10 618 135)" stroke="#34652e" stroke-width="2"/>
+  <ellipse cx="619" cy="135" rx="7" ry="2.8" fill="#2c632f"/>
+  <ellipse cx="295" cy="239" rx="36" ry="13" fill="#031c14" opacity=".38" filter="url(#soft)"/>
+  <circle cx="297" cy="97" r="28" fill="url(#sphere)"/>
+  <!-- Rubber, plywood edge, asymmetric wooden handle -->
+  <g transform="translate(475 334) rotate(34)">
+    <ellipse rx="130" ry="76" transform="translate(63 24)" fill="#031610" filter="url(#cast)" opacity=".58"/>
+    <path d="M57 -16L194 -21L195 25L57 25Z" fill="#5b3122" stroke="#251815" stroke-width="2"/>
+    <ellipse rx="92" ry="70" cy="10" fill="#17251e" stroke="#091710" stroke-width="3"/>
+    <ellipse rx="92" ry="70" cy="6.5" fill="#deb375" stroke="#a96741" stroke-width="1.5"/>
+    <ellipse rx="92" ry="70" cy="2.5" fill="#732419"/>
+    <ellipse rx="92" ry="70" cy="-2" fill="url(#rubber)" stroke="#ffaf7f" stroke-width="2"/>
+    <ellipse rx="90" ry="68" cy="-2" fill="url(#grain)"/>
+    <path d="M67 -30C83 -19 111 -19 149 -23L192 -26Q201 2 192 21L153 16Q89 10 67 23Z" fill="url(#shaft)" stroke="#61361e" stroke-width="1.5"/>
+    <path d="M82 -18C119 -11 161 -21 190 -21L190 16Q119 5 82 14Z" fill="#203c35"/>
+    <path d="M81 -10Q145 -8 191 -14L191 -8Q146 -3 81 -6ZM81 4Q120 1 191 6V9Q114 4 81 8Z" fill="#f8d69b"/>
+    <path d="M194 -24Q204 -8 195 21L190 17V-22Z" fill="#704533"/>
+    <path d="M154 -4L172 -5" stroke="#d3fc8b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
